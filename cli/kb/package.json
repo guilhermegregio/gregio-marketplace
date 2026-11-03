@@ -38,7 +38,8 @@
     "kb": "node bin/kb.js",
     "kb:graph": "node bin/kb.js graph build",
     "kb:serve": "node bin/kb.js graph serve",
-    "prepack": "node scripts/sync-rules.mjs"
+    "prepack": "node scripts/sync-rules.mjs",
+    "test": "node --test 'src/**/*.test.js'"
   },
   "engines": {
     "node": ">=20.6"
