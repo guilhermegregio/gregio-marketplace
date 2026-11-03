@@ -14,21 +14,43 @@ function parseScalar(raw) {
   if (s === '' || s === '~' || s === 'null') return null;
   if (s === 'true') return true;
   if (s === 'false') return false;
-  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
-    return s.slice(1, -1);
+  if (s.startsWith('"') && s.endsWith('"') && s.length >= 2) {
+    try { return JSON.parse(s); } catch { return s.slice(1, -1); }
   }
+  if (s.startsWith("'") && s.endsWith("'") && s.length >= 2) return s.slice(1, -1);
   if (/^-?\d+$/.test(s)) return parseInt(s, 10);
   if (/^-?\d*\.\d+$/.test(s)) return parseFloat(s);
   return s;
 }
 
+// Itens de uma lista inline (`[a, "b, c", 'd']  # nota`): vai até o `]` que fecha a lista
+// (fora de aspas), ignora o resto (comentário) e divide só nas vírgulas fora de aspas.
+// Mesma regra do `splitInlineArray` do kb-harness (agentic-os/packages/kb-harness).
 function parseInlineArray(raw) {
   const s = raw.trim();
-  const start = s.indexOf('[');
-  const end = s.lastIndexOf(']'); // ignora comentário inline após o ]
-  const inner = s.slice(start + 1, end).trim();
-  if (!inner) return [];
-  return inner.split(',').map(x => parseScalar(x));
+  const items = [];
+  let cur = '';
+  let quote = null;
+  for (let i = s.indexOf('[') + 1; i < s.length; i++) {
+    const ch = s[i];
+    if (quote) {
+      cur += ch;
+      if (ch === '\\' && quote === '"' && i + 1 < s.length) cur += s[++i]; // escape em aspas duplas
+      else if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+      cur += ch;
+    } else if (ch === ']') {
+      break;
+    } else if (ch === ',') {
+      items.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim() || items.length) items.push(cur);
+  return items.filter(x => x.trim() !== '').map(x => parseScalar(x));
 }
 
 // Divide o conteúdo em { frontmatter: object|null, body: string }.
