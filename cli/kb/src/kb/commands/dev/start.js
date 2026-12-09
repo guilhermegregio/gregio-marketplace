@@ -6,7 +6,7 @@ import { expandPath, ENGINE_ROOT } from '../../paths.js';
 import { renderTokens } from '../../templates.js';
 import { buildFrontmatter, today } from '../../note.js';
 import { parse, stringify } from '../../frontmatter.js';
-import { behaviorsDir, projectsRoot } from '../../contracts.js';
+import { behaviorsDir, houseFolder, projectsRoot } from '../../contracts.js';
 
 // kb dev start <slug> --vault <n> --project <repo> [--title t] [--ui] [--no-contract]
 // Scaffolda 30-plans/<slug>/{_plan.md, tasks/, execution/} a partir do plan-skeleton.
@@ -33,6 +33,8 @@ export async function run({ positionals, opts }) {
     SLUG: slug,
     TITLE: opts.title || slug,
     PROJECT: opts.project || '',
+    // Pasta da casa no vault (slug ou a que já existe): caminhos usam esta, não o nome cru.
+    PROJECT_HOUSE: opts.project ? houseFolder(config, vault, opts.project) : '',
     VAULT_NAME: vault.name,
     VAULT_DIR: basename(root),
     VISIBILITY: vault.visibility || config.defaults?.visibility || 'private',
@@ -58,7 +60,7 @@ export async function run({ positionals, opts }) {
   // Tasks-gate do devflow v2. Ids TP/TB são propositalmente fora da sequência
   // numérica: são estágios do fluxo, não itens de trabalho paralelizáveis.
   const house = opts['no-contract'] !== true && opts.project
-    ? await ensureProjectHouse({ config, vault, project: opts.project })
+    ? await ensureProjectHouse({ config, vault, project: opts.project, folder: tokens.PROJECT_HOUSE })
     : null;
 
   const stagesDir = join(skel, 'stages');
@@ -71,7 +73,7 @@ export async function run({ positionals, opts }) {
     if (opts['no-contract'] !== true) {
       let tb = renderTokens(
         await readFile(join(stagesDir, 'behaviors.md'), 'utf8'),
-        { ...tokens, PROJECT: tokens.PROJECT || '<projeto>' },
+        { ...tokens, PROJECT: tokens.PROJECT || '<projeto>', PROJECT_HOUSE: tokens.PROJECT_HOUSE || '<projeto>' },
       );
       if (!opts.ui) tb = tb.replace('depends_on: [TP]', 'depends_on: []');
       await writeFile(join(dir, 'tasks', 'TB.md'), tb);
@@ -91,10 +93,10 @@ export async function run({ positionals, opts }) {
  * mesmo template do `kb new --type project` — contrato sem casa vira arquivo órfão que
  * nenhum índice do vault enxerga.
  */
-async function ensureProjectHouse({ config, vault, project }) {
-  const home = join(projectsRoot(vault), project);
+async function ensureProjectHouse({ config, vault, project, folder }) {
+  const home = join(projectsRoot(vault), folder);
   const projectFile = join(home, '_project.md');
-  const behaviors = behaviorsDir(vault, project);
+  const behaviors = behaviorsDir(vault, folder);
   let created = false;
 
   if (!existsSync(projectFile)) {

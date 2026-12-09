@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs';
 import { extname, isAbsolute, join, resolve } from 'node:path';
 import { getProject } from './config.js';
 import { expandPath } from './paths.js';
+import { slugify } from './note.js';
+import { houseFolderCandidates } from './repo-claudemd.js';
 
 // Resolução das entradas `contracts:` do _plan.md.
 //
@@ -25,9 +27,24 @@ export function projectsRoot(vault) {
   return join(expandPath(vault.path), '10-projects');
 }
 
-/** Pasta canônica de contratos de um projeto no vault. */
-export function behaviorsDir(vault, project) {
-  return join(projectsRoot(vault), project, 'behaviors');
+/**
+ * Nome da pasta da casa do projeto em `<vault>/10-projects/`.
+ *
+ * O nome do projeto no registro é o do repo e pode ter ponto (`vivicupcakes.com.br`),
+ * mas a casa no vault usa o slug (`vivicupcakes-com-br`), que é o que o `kb new` gera.
+ * Ordem: casa que já existe neste vault entre os candidatos (`vaultProject` do registro,
+ * nome cru, slug) → `vaultProject` → slug. Nunca cria uma segunda casa ao lado da real.
+ */
+export function houseFolder(config, vault, name) {
+  const project = getProject(config, name) ?? { name };
+  const root = projectsRoot(vault);
+  const existing = houseFolderCandidates(project).find(f => existsSync(join(root, f)));
+  return existing ?? project.vaultProject ?? slugify(name);
+}
+
+/** Pasta canônica de contratos de um projeto no vault (`folder` = `houseFolder(...)`). */
+export function behaviorsDir(vault, folder) {
+  return join(projectsRoot(vault), folder, 'behaviors');
 }
 
 /**
@@ -100,8 +117,8 @@ export function resolveContract({ config, vault, plan, entry, quiet = false }) {
     if (!quiet) {
       process.stderr.write(
         `⚠️  contrato no repo é legado: ${hit.path}\n` +
-        `   mova para ${behaviorsDir(vault, hit.project)}/ e aponte \`contracts:\` para ` +
-        `${hit.project}/behaviors/<escopo>.feature.md\n`,
+        `   mova para ${behaviorsDir(vault, houseFolder(config, vault, hit.project))}/ e aponte \`contracts:\` para ` +
+        `${houseFolder(config, vault, hit.project)}/behaviors/<escopo>.feature.md\n`,
       );
     }
     legacyFormat(hit.path);

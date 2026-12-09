@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadConfig, getVault, defaultVault } from '../config.js';
+import { houseFolder } from '../contracts.js';
 import { expandPath, ENGINE_ROOT } from '../paths.js';
 import { asList } from '../args.js';
 import { resolveNewTarget } from '../routing.js';
@@ -24,6 +25,12 @@ export async function run({ opts }) {
     project: opts.project || projects[0],
   });
   const isContract = type === 'contract';
+  // Contrato vai para a casa que já existe (ex.: `vivicupcakes-com-br/` para o projeto
+  // `vivicupcakes.com.br`, ou o `vaultProject` do registro), não para uma pasta nova.
+  const contractProject = opts.project || projects[0];
+  const targetFolder = isContract && contractProject
+    ? `10-projects/${houseFolder(config, vault, contractProject)}/behaviors`
+    : folder;
   // Contrato pertence à casa onde mora: --project entra em `projects:` se faltar.
   if (isContract && opts.project && !projects.includes(opts.project)) projects.unshift(opts.project);
 
@@ -55,7 +62,7 @@ export async function run({ opts }) {
   }
   body = body.replaceAll('{{title}}', title).replaceAll('{{DATE}}', today());
 
-  const dir = join(root, folder);
+  const dir = join(root, targetFolder);
   await mkdir(dir, { recursive: true });
   // _project/_plan são nomes fixos; demais evitam colisão.
   const outPath = base.startsWith('_')
