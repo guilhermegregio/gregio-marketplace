@@ -1,0 +1,249 @@
+import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT = fileURLToPath(new URL('./executar.js', import.meta.url));
+const FLUXO = fileURLToPath(new URL('../flows/revisar-ux.md', import.meta.url));
+const pastas = [];
+after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true })));
+
+// Um herdr de mentira. O estado fica num JSON que o teste lê e muda.
+const FALSO = `#!/usr/bin/env node
+const fs = require('node:fs');
+const arquivo = process.env.HERDR_FALSO;
+const e = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+const [a, b, ...r] = process.argv.slice(2);
+const opcao = (n) => r[r.indexOf(n) + 1];
+const sair = (result) => { fs.writeFileSync(arquivo, JSON.stringify(e)); console.log(JSON.stringify({ result })); process.exit(0); };
+const falhar = (code) => { console.error(JSON.stringify({ error: { code } })); process.exit(1); };
+const novo = (tab_id) => { const n = ++e.n; const p = { pane_id: 'w1:p' + n, terminal_id: 't' + n, tab_id }; e.panes.push(p); return p; };
+e.chamadas.push([a, b, ...r]);
+if (e.fora) falhar('server_unavailable');
+const pane = e.panes.find((p) => p.pane_id === r[0]);
+const agente = e.panes.find((p) => p.agente === r[0]);
+if (a === 'tab' && b === 'create') { const tab_id = 'w1:t' + ++e.n; sair({ tab: { tab_id }, root_pane: novo(tab_id) }); }
+if (a === 'tab' && b === 'get') e.panes.some((p) => p.tab_id === r[0]) ? sair({ tab: { tab_id: r[0] } }) : falhar('tab_not_found');
+if (a === 'pane' && b === 'list') sair({ panes: e.panes });
+if (a === 'pane' && b === 'layout') { const t = e.panes.find((p) => p.pane_id === opcao('--pane')).tab_id; sair({ layout: { panes: e.panes.filter((p) => p.tab_id === t).map((p) => ({ pane_id: p.pane_id, rect: { width: 100, height: 30 } })) } }); }
+if (a === 'agent' && b === 'start') { const p = e.panes.find((x) => x.pane_id === opcao('--pane')); p.agente = r[0]; p.status = 'idle'; sair({}); }
+if (a === 'agent' && !agente) falhar('agent_not_found');
+if (a === 'agent' && b === 'get') sair({ agent: { agent_status: agente.status } });
+if (a === 'agent' && b === 'prompt') { agente.status = 'working'; sair({}); }
+if (!pane) falhar('pane_not_found');
+if (b === 'split') sair({ pane: novo(pane.tab_id) });
+if (b === 'get') sair({ pane });
+if (b === 'rename') { pane.label = r[1]; sair({}); }
+if (b === 'close') { e.panes = e.panes.filter((p) => p !== pane); sair({}); }
+sair({});
+`;
+
+function montar(entradas = { endereco: 'http://127.0.0.1:1/', so_revisar: true }) {
+  const raiz = mkdtempSync(join(tmpdir(), 'executar-'));
+  pastas.push(raiz);
+  const saida = join(raiz, 'saida');
+  const estado = join(raiz, 'herdr.json');
+  mkdirSync(join(raiz, 'bin'));
+  mkdirSync(saida);
+  writeFileSync(join(raiz, 'bin', 'herdr'), FALSO);
+  chmodSync(join(raiz, 'bin', 'herdr'), 0o755);
+  // Um pane de outra pessoa, que nunca pode ser tocado.
+  writeFileSync(estado, JSON.stringify({ n: 0, chamadas: [], panes: [{ pane_id: 'w9:p1', terminal_id: 'alheio', tab_id: 'w9:t1' }] }));
+  writeFileSync(join(saida, 'entradas.json'), JSON.stringify(entradas));
+  const env = {
+    ...process.env, PATH: `${join(raiz, 'bin')}:${process.env.PATH}`, HERDR_FALSO: estado, HERDR_ENV: '1',
+    HERDR_WORKSPACE_ID: 'w1', FLUXO_INTERVALO_MS: '30', FLUXO_PACIENCIA_MS: '100', FLUXO_SERVIDOR_MS: '4000',
+  };
+  const t = {
+    saida,
+    env,
+    rodar: (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8', env }),
+    comecar: () => t.rodar('comecar', saida, FLUXO, join(saida, 'entradas.json')),
+    herdr: () => JSON.parse(readFileSync(estado, 'utf8')),
+    mudar: (f) => { const e = t.herdr(); f(e); writeFileSync(estado, JSON.stringify(e)); },
+    abertos: () => JSON.parse(readFileSync(join(saida, 'abertos.json'), 'utf8')),
+    pedir: (pasta, passo = 'revisar') => {
+      mkdirSync(join(saida, pasta), { recursive: true });
+      writeFileSync(join(saida, pasta, `pedido-${passo}-1.md`), 'x');
+      return ['agente', saida, `gregio-cc-flows:ux-${pasta}`, '--passo', passo, '--pasta', join(saida, pasta)];
+    },
+  };
+  return t;
+}
+
+const passou = (r) => assert.equal(r.status, 0, r.stderr);
+
+test('comecar preenche os padrões, copia a definição e não recomeça', () => {
+  const t = montar();
+  const r = t.comecar();
+  passou(r);
+  const s = JSON.parse(r.stdout);
+  assert.equal(s.entradas.quem_corrige, '');
+  assert.equal(s.entradas.pasta_saida, t.saida);
+  assert.deepEqual(s.passos.filter((p) => p.pulado).map((p) => p.id), ['corrigir', 'conferir']);
+  assert.ok(existsSync(join(t.saida, 'definicao/gregio-cc-flows/agents/ux-tarefas.md')));
+
+  writeFileSync(join(t.saida, 'entradas.json'), '{}');
+  t.pedir('tarefas');
+  t.pedir('design');
+  writeFileSync(join(t.saida, 'design/fim-revisar-1.md'), 'x');
+  const de_novo = t.comecar();
+  passou(de_novo);
+  const situacao = JSON.parse(de_novo.stdout.slice(de_novo.stdout.indexOf('{')));
+  assert.deepEqual(situacao.terminados, [join(t.saida, 'design/fim-revisar-1.md')]);
+  assert.deepEqual(situacao.sem_fim, [join(t.saida, 'tarefas/pedido-revisar-1.md')]);
+});
+
+test('comecar recusa entrada que falta, desconhecida ou de tipo errado', () => {
+  const r = montar({ so_revisar: 'sim', cor: 'azul' }).comecar();
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /obrigatória "endereco"/);
+  assert.match(r.stderr, /"cor" não existe/);
+  assert.match(r.stderr, /"so_revisar" precisa ser true ou false/);
+});
+
+test('pedido leva o texto do passo, as entradas preenchidas e o arquivo de fim', () => {
+  const t = montar();
+  t.comecar();
+  const pasta = join(t.saida, 'tarefas');
+  const args = ['pedido', t.saida, '--passo', 'revisar', '--pasta', pasta];
+  passou(t.rodar(...args, '--ler', join(t.saida, 'entradas.json'), '--nota', 'dados de teste'));
+  const texto = readFileSync(join(pasta, 'pedido-revisar-1.md'), 'utf8');
+  for (const parte of ['so_revisar: true', 'dados de teste', 'Os três rodam juntos', join(pasta, 'fim-revisar-1.md'), 'entradas.json']) {
+    assert.ok(texto.includes(parte), parte);
+  }
+  assert.ok(!texto.includes('quem_corrige'), 'entrada vazia não entra');
+  assert.match(t.rodar(...args, '--ler', join(t.saida, 'nada.md')).stderr, /não existe/);
+  assert.match(t.rodar('pedido', t.saida, '--passo', 'xis', '--pasta', pasta).stderr, /"xis" não existe/);
+});
+
+test('uma aba, um pane por agente, mesmo abrindo juntos', async () => {
+  const t = montar();
+  t.comecar();
+  const abrir = ['tarefas', 'design', 'celular'].map((p) => t.pedir(p));
+  await Promise.all(abrir.map((args) => new Promise((ok, falhou) => {
+    spawn(process.execPath, [SCRIPT, ...args], { env: t.env, stdio: 'ignore' }).on('exit', (c) => (c ? falhou(new Error(`saiu ${c}`)) : ok()));
+  }))).catch(() => { /* o herdr de mentira não aguenta escrita junta; o que importa é o que foi anotado */ });
+  const { abas, agentes } = t.abertos();
+  assert.equal(abas.length, 1);
+  assert.equal(agentes.length, 3);
+  assert.equal(new Set(agentes.map((a) => a.nome)).size, 3);
+  assert.ok(agentes.every((a) => /^[a-z][a-z0-9_-]{0,31}$/.test(a.nome)));
+});
+
+test('agente não abre duas vezes, nem depois de terminar', () => {
+  const t = montar();
+  t.comecar();
+  const args = t.pedir('tarefas');
+  passou(t.rodar(...args));
+  assert.match(t.rodar(...args).stderr, /já está aberto/);
+  writeFileSync(join(t.saida, 'tarefas/fim-revisar-1.md'), 'x');
+  assert.match(t.rodar(...args).stdout, /JÁ TERMINOU/);
+});
+
+test('vigiar avisa quem terminou, perguntou, parou e caiu', async () => {
+  const t = montar();
+  t.comecar();
+  for (const p of ['tarefas', 'design', 'celular']) passou(t.rodar(...t.pedir(p)));
+  passou(t.rodar(...t.pedir('extra', 'juntar')));
+  const [a, b, c, d] = t.abertos().agentes.map((x) => x.nome);
+  writeFileSync(join(t.saida, 'tarefas/fim-revisar-1.md'), 'x');
+  t.mudar((e) => {
+    const de = (nome) => e.panes.find((p) => p.agente === nome);
+    de(a).status = 'done';
+    de(b).status = 'blocked';
+    de(c).status = 'idle';
+    delete de(d).agente;
+  });
+  const filho = spawn(process.execPath, [SCRIPT, 'vigiar', t.saida], { env: t.env });
+  let texto = '';
+  filho.stdout.on('data', (x) => { texto += x; });
+  const ate = async (certo) => {
+    for (let i = 0; i < 200 && !certo.test(texto); i++) await new Promise((ok) => { setTimeout(ok, 50); });
+    assert.match(texto, certo);
+  };
+  await ate(new RegExp(`TERMINOU ${a}`));
+  await ate(new RegExp(`PERGUNTOU ${b}`));
+  await ate(new RegExp(`PAROU ${c}`));
+  await ate(new RegExp(`CAIU ${d}`));
+  assert.equal(texto.split('PERGUNTOU').length, 2, 'avisa uma vez só');
+  writeFileSync(join(t.saida, 'design/fim-revisar-1.md'), 'x');
+  writeFileSync(join(t.saida, 'celular/fim-revisar-1.md'), 'x');
+  t.mudar((e) => e.panes.forEach((p) => { if (p.agente) p.status = 'idle'; }));
+  assert.equal(await new Promise((ok) => { filho.on('exit', ok); }), 0);
+  assert.match(texto, /NINGUÉM TRABALHANDO/);
+});
+
+test('arrumar fecha o que abriu e deixa o que é dos outros', () => {
+  const t = montar();
+  t.comecar();
+  passou(t.rodar(...t.pedir('tarefas')));
+  passou(t.rodar(...t.pedir('design')));
+  const [um, dois] = t.abertos().agentes;
+  t.mudar((e) => {
+    // A pessoa abriu um pane na aba do fluxo, e um dos ids passou a ser de outro terminal.
+    e.panes.push({ pane_id: 'w1:p99', terminal_id: 'pessoa', tab_id: e.panes[1].tab_id });
+    Object.assign(e.panes.find((p) => p.pane_id === dois.pane), { terminal_id: 'outro', label: 'outro' });
+  });
+  const r = t.rodar('arrumar', t.saida);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /já não é o/);
+  assert.match(r.stderr, /tem pane que o fluxo não abriu/);
+  assert.deepEqual(t.herdr().panes.map((p) => p.pane_id).sort(), ['w1:p99', dois.pane, 'w9:p1'].sort());
+  assert.ok(!t.herdr().panes.some((p) => p.pane_id === um.pane));
+});
+
+test('arrumar sem resposta do herdr guarda a anotação e fecha na vez seguinte', () => {
+  const t = montar();
+  t.comecar();
+  passou(t.rodar(...t.pedir('tarefas')));
+  t.mudar((e) => { e.fora = true; });
+  assert.equal(t.rodar('arrumar', t.saida).status, 1);
+  assert.equal(t.abertos().agentes.length, 1);
+  assert.equal(t.abertos().abas.length, 1);
+  t.mudar((e) => { e.fora = false; });
+  passou(t.rodar('arrumar', t.saida));
+  assert.deepEqual(t.herdr().panes.map((p) => p.pane_id), ['w9:p1']);
+  assert.deepEqual(t.abertos(), { abas: [], agentes: [], servidores: [] });
+});
+
+async function portaLivre() {
+  const s = createServer();
+  await new Promise((ok) => { s.listen(0, '127.0.0.1', ok); });
+  const { port } = s.address();
+  await new Promise((ok) => { s.close(ok); });
+  return port;
+}
+const comandoDoServidor = (porta, host) => `"${process.execPath}" -e "require('http').createServer((q,r)=>r.end('oi')).listen(${porta},'${host}')"`;
+const noAr = (url) => fetch(url).then(() => true, () => false);
+
+test('servidor sem herdr abre só em 127.0.0.1 e fecha no fim', async () => {
+  const t = montar();
+  t.env.HERDR_ENV = '0';
+  t.comecar();
+  const porta = await portaLivre();
+  const url = `http://127.0.0.1:${porta}/`;
+  passou(t.rodar('servidor', t.saida, url, comandoDoServidor(porta, '127.0.0.1')));
+  assert.equal(await noAr(url), true);
+  assert.match(t.rodar('servidor', t.saida, url, 'true').stderr, /já tem algo na porta/);
+  passou(t.rodar('arrumar', t.saida));
+  assert.equal(await noAr(url), false);
+});
+
+test('servidor aberto para a rede é fechado na hora', async () => {
+  const t = montar();
+  t.env.HERDR_ENV = '0';
+  t.comecar();
+  const porta = await portaLivre();
+  const url = `http://127.0.0.1:${porta}/`;
+  const r = t.rodar('servidor', t.saida, url, comandoDoServidor(porta, '0.0.0.0'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /abriu para fora/);
+  assert.equal(await noAr(url), false);
+  assert.deepEqual(t.abertos().servidores, []);
+  assert.match(t.rodar('servidor', t.saida, `http://0.0.0.0:${porta}/`, 'true').stderr, /só abre em/);
+});

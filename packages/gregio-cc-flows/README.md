@@ -20,7 +20,23 @@ Só `endereco` é obrigatório. As outras entradas estão em [flows/revisar-ux.m
 
 ## Como rodar
 
-Esta versão traz a definição, os agentes e o leitor. A skill que roda o fluxo no Claude Code ainda não existe.
+Instale o pacote no Claude Code e peça com as suas palavras, ou use o comando:
+
+```text
+revisa a UX disso, só olha, não mexe
+/gregio-cc-flows:revisar-ux http://localhost:3000 só revisar
+```
+
+A skill entende o pedido, preenche as entradas e roda o fluxo na sessão:
+
+- **Com herdr**, abre uma aba para o fluxo e um pane por agente. Você vê cada um trabalhar, e a sessão é avisada quando alguém termina, pergunta ou cai.
+- **Sem herdr**, usa subagentes. Os arquivos e o resultado são os mesmos.
+- **App parado**: sobe o servidor, só em `127.0.0.1`.
+- **No fim**, fecha os panes, a aba e o servidor que abriu, e só eles.
+
+Tudo fica na pasta de saída: roteiro, relatórios, prints, `achados.md` e `entrega.md`. Se a execução parar no meio, peça para continuar com a mesma pasta. O que já terminou não roda de novo.
+
+Precisa de Linux ou macOS e do Playwright instalado na máquina.
 
 ## Criar um fluxo
 
