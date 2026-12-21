@@ -75,6 +75,8 @@ node "$PACOTE/scripts/executar.js" agente "$SAIDA" "<pacote:agente>" --passo <id
 
 `--cwd` é a pasta de trabalho do agente: a que o texto do passo diz, ou a do projeto em que você está. O script abre uma aba para o fluxo, sem tirar o foco da pessoa, e um pane por agente. Usa `herdr agent start` com nome único e `herdr agent prompt`, e só volta quando o agente começou a trabalhar. Se falhar, leia o pane antes de tentar de novo.
 
+Se ele responde `PERGUNTOU` (código 2), o Claude parou numa pergunta antes de começar, como confiar numa pasta nunca aberta, o que é comum em worktree nova. A resposta é da pessoa: diga a ela o pane e a pergunta. Depois que ela responder, rode o mesmo `agente` de novo: ele manda o pedido ao agente que já está aberto.
+
 Num passo com `fica_aberto`, o mesmo comando, na volta seguinte, manda o pedido novo ao agente que já está aberto e responde `CONTINUA <nome>`. Se ele caiu, abre outro.
 
 Com todos abertos, vigie com a **tool Monitor**, com `timeout_ms` de 1800000:

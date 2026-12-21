@@ -247,6 +247,8 @@ async function agente(saida, referencia, { passo, volta = '1', pasta, cwd = proc
     return 0;
   }
   const repetido = lerAbertos(saida).agentes.find((a) => a.fim === fim && pegar('pane', a.pane));
+  // Aberto e ainda sem o pedido: parou numa pergunta antes de começar. Agora a pessoa já respondeu.
+  if (repetido?.enviado === false) return enviar(saida, repetido, arquivoDoPedido, 'ABERTO');
   if (repetido) throw new Error(`"${repetido.nome}" já está aberto para este pedido, no pane ${repetido.pane}. Se ele caiu, use "fechar" antes`);
   const { pacote, fluxo } = lerJson(join(saida, 'execucao.json'));
   const ficaAberto = Boolean(fluxo.passos.find((p) => p.id === passo)?.fica_aberto);
@@ -255,23 +257,40 @@ async function agente(saida, referencia, { passo, volta = '1', pasta, cwd = proc
   const anterior = ficaAberto && lerAbertos(saida).agentes.find((a) => a.passo === passo && a.agente === referencia && pegar('agent', a.nome));
   if (anterior) {
     mudarAbertos(saida, (abertos) => {
-      Object.assign(abertos.agentes.find((a) => a.nome === anterior.nome), { volta: Number(volta), fim });
+      Object.assign(abertos.agentes.find((a) => a.nome === anterior.nome), { volta: Number(volta), fim, enviado: false });
     });
-    herdr('agent', 'prompt', anterior.nome, `Leia ${arquivoDoPedido} e faça o que ele pede.`, '--wait', '--until', 'working', '--timeout', '20000');
-    console.log(`CONTINUA ${anterior.nome} pane ${anterior.pane}`);
-    return 0;
+    return enviar(saida, anterior, arquivoDoPedido, 'CONTINUA');
   }
 
   // O herdr pede nome único, começando por letra e com até 32 caracteres.
   const curto = referencia.split(':')[1].toLowerCase();
   const chave = createHash('sha1').update(fim).digest('hex').slice(0, 6);
   const nome = `${curto.replace(/^[^a-z]+/, '').slice(0, 24) || 'agente'}-${chave}`;
-  const aberto = abrirAnotado(saida, 'agentes', { nome, passo, volta: Number(volta), agente: referencia, fim, ...(ficaAberto && { fica_aberto: true }) }, cwd);
-  herdr('agent', 'start', nome, '--kind', 'claude', '--pane', aberto.pane, '--timeout', '60000', '--',
-    '--plugin-dir', join(saida, 'definicao', pacote), '--agent', referencia, '--add-dir', saida);
-  // Esperar "working" prova que o pedido foi enviado, e não só digitado.
-  herdr('agent', 'prompt', nome, `Leia ${arquivoDoPedido} e faça o que ele pede.`, '--wait', '--until', 'working', '--timeout', '20000');
-  console.log(`ABERTO ${nome} pane ${aberto.pane}`);
+  const aberto = abrirAnotado(saida, 'agentes', {
+    nome, passo, volta: Number(volta), agente: referencia, fim, enviado: false, ...(ficaAberto && { fica_aberto: true }),
+  }, cwd);
+  try {
+    herdr('agent', 'start', nome, '--kind', 'claude', '--pane', aberto.pane, '--timeout', '60000', '--',
+      '--plugin-dir', join(saida, 'definicao', pacote), '--agent', referencia, '--add-dir', saida);
+  } catch (erro) {
+    if (erro.codigo !== 'agent_not_ready') throw erro;
+    // Pasta nunca aberta pelo Claude, como uma worktree nova, pergunta se pode confiar. Quem responde é a pessoa.
+    console.log(`PERGUNTOU ${nome} pane ${aberto.pane}: pede uma resposta antes de começar, como confiar na pasta. Depois que a pessoa responder no pane, rode este mesmo comando de novo`);
+    return 2;
+  }
+  return enviar(saida, aberto, arquivoDoPedido, 'ABERTO');
+}
+
+/** Manda o pedido. Esperar "working" prova que foi enviado, e não só digitado. */
+function enviar(saida, item, arquivoDoPedido, aviso) {
+  // Se o start parou numa pergunta, o agente está no pane, mas sem o nome.
+  if (!pegar('agent', item.nome)) herdr('agent', 'rename', item.pane, item.nome);
+  herdr('agent', 'prompt', item.nome, `Leia ${arquivoDoPedido} e faça o que ele pede.`, '--wait', '--until', 'working', '--timeout', '20000');
+  mudarAbertos(saida, (abertos) => {
+    const anotado = abertos.agentes.find((a) => a.nome === item.nome);
+    if (anotado) anotado.enviado = true;
+  });
+  console.log(`${aviso} ${item.nome} pane ${item.pane}`);
   return 0;
 }
 
@@ -316,7 +335,7 @@ async function vigiar(saida) {
   for (;;) {
     const agentes = lerAbertos(saida).agentes;
     const ativos = [];
-    for (const { nome, pane, fim } of agentes) {
+    for (const { nome, pane, fim, enviado } of agentes) {
       // Um agente que fica aberto atende um pedido por volta: o que conta é o arquivo de fim.
       const visto = vistos.get(fim) ?? { desde: Date.now(), estado: null, avisou: null, sumiu: 0, acabou: avisados.has(fim) };
       vistos.set(fim, visto);
@@ -328,6 +347,11 @@ async function vigiar(saida) {
         console.log(linha);
         appendFileSync(join(saida, 'eventos.log'), `${new Date().toISOString()} ${linha}\n`);
       };
+      if (enviado === false) {
+        avisar('PERGUNTOU', `pane ${pane}, antes de começar: depois da resposta, rode "agente" de novo`);
+        ativos.push(nome);
+        continue;
+      }
       let atual;
       try {
         atual = pegar('agent', nome);

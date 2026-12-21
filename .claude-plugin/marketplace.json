@@ -62,7 +62,7 @@
       "name": "gregio-cc-flows",
       "source": "./packages/gregio-cc-flows",
       "description": "Fluxos de trabalho com vários agentes, definidos uma vez em Markdown e lidos por quem for rodar. Traz o formato, o leitor com conferência, o executor no Claude Code (um pane do herdr por agente, ou subagentes) e a skill 'revisar-ux': quatro revisores independentes (tarefas, navegação, design e texto, celular e acessibilidade), achados com prova em lista única, correção e nova conferência.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "strict": true
     }
   ]

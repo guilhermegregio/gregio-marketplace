@@ -30,7 +30,8 @@ if (a === 'tab' && b === 'create') { const tab_id = 'w1:t' + ++e.n; sair({ tab: 
 if (a === 'tab' && b === 'get') e.panes.some((p) => p.tab_id === r[0]) ? sair({ tab: { tab_id: r[0] } }) : falhar('tab_not_found');
 if (a === 'pane' && b === 'list') sair({ panes: e.panes });
 if (a === 'pane' && b === 'layout') { const t = e.panes.find((p) => p.pane_id === opcao('--pane')).tab_id; sair({ layout: { panes: e.panes.filter((p) => p.tab_id === t).map((p) => ({ pane_id: p.pane_id, rect: { width: 100, height: 30 } })) } }); }
-if (a === 'agent' && b === 'start') { const p = e.panes.find((x) => x.pane_id === opcao('--pane')); p.agente = r[0]; p.status = 'idle'; sair({}); }
+if (a === 'agent' && b === 'start') { const p = e.panes.find((x) => x.pane_id === opcao('--pane')); if (e.pergunta) { p.semNome = true; fs.writeFileSync(arquivo, JSON.stringify(e)); falhar('agent_not_ready'); } p.agente = r[0]; p.status = 'idle'; sair({}); }
+if (a === 'agent' && b === 'rename') { const p = e.panes.find((x) => x.pane_id === r[0] && x.semNome); if (!p) falhar('agent_not_found'); p.agente = r[1]; p.status = 'idle'; delete p.semNome; sair({}); }
 if (a === 'agent' && !agente) falhar('agent_not_found');
 if (a === 'agent' && b === 'get') sair({ agent: { agent_status: agente.status } });
 if (a === 'agent' && b === 'prompt') { agente.status = 'working'; sair({}); }
@@ -246,6 +247,30 @@ test('editor fica aberto entre as voltas e recebe o pedido seguinte na mesma con
   const r2 = spawnSync(process.execPath, [SCRIPT, 'vigiar', t.saida], { encoding: 'utf8', env: { ...t.env, FLUXO_VIGIA_MS: '300' } });
   assert.match(r2.stdout, /fim-corrigir-2\.md/);
   assert.ok(!r2.stdout.includes('fim-corrigir-1.md'), r2.stdout);
+});
+
+test('agente que pergunta antes de começar espera a pessoa e recebe o pedido depois', () => {
+  const t = montar();
+  t.comecar();
+  t.mudar((e) => { e.pergunta = true; });
+  const args = t.pedir('tarefas');
+  const r = t.rodar(...args);
+  assert.equal(r.status, 2, r.stderr);
+  assert.match(r.stdout, /PERGUNTOU .* rode este mesmo comando de novo/);
+  const [item] = t.abertos().agentes;
+  assert.equal(item.enviado, false);
+
+  const vigia = spawnSync(process.execPath, [SCRIPT, 'vigiar', t.saida], { encoding: 'utf8', env: { ...t.env, FLUXO_VIGIA_MS: '200' } });
+  assert.match(vigia.stdout, new RegExp(`PERGUNTOU ${item.nome} .*antes de começar`));
+  assert.ok(!vigia.stdout.includes('CAIU'), vigia.stdout);
+
+  // A pessoa respondeu no pane: o mesmo comando dá o nome e manda o pedido.
+  t.mudar((e) => { e.pergunta = false; });
+  const de_novo = t.rodar(...args);
+  passou(de_novo);
+  assert.match(de_novo.stdout, new RegExp(`ABERTO ${item.nome}`));
+  assert.equal(t.abertos().agentes[0].enviado, true);
+  assert.equal(t.herdr().panes.find((p) => p.pane_id === item.pane).status, 'working');
 });
 
 test('arrumar fecha o que abriu e deixa o que é dos outros', () => {
