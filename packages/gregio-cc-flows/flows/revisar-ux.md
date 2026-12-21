@@ -26,8 +26,8 @@ entradas:
     descricao: Onde ficam roteiro, relatórios e prints. Vazio, quem roda o fluxo cria uma pasta nova fora do repositório
     obrigatoria: false
     padrao: ""
-  - nome: quem_corrige
-    descricao: Agente que fez as telas. Vazio, corrige quem chamou o fluxo
+  - nome: projeto
+    descricao: Pasta do código do app, onde o editor corrige. Quem chama já entrega a pasta certa, numa worktree quando for preciso. Vazio, só com so_revisar
     obrigatoria: false
     padrao: ""
   - nome: so_revisar
@@ -48,9 +48,10 @@ passos:
     depende_de: [revisar]
   - id: corrigir
     rotulo: Corrigir
-    agentes: [$quem_corrige]
+    agentes: [gregio-cc-flows:ux-editor]
     depende_de: [juntar]
     pula_se: so_revisar
+    fica_aberto: true
   - id: conferir
     rotulo: Conferir o que mudou
     agentes: [gregio-cc-flows:ux-tarefas, gregio-cc-flows:ux-navegacao, gregio-cc-flows:ux-design, gregio-cc-flows:ux-celular]
@@ -73,25 +74,25 @@ entrega:
 
 # Revisar UX
 
-Quatro revisores que não fizeram as telas usam o app sem ler um ao outro. Os achados viram uma lista só, quem fez as telas corrige, e os revisores conferem o que mudou.
+Quatro revisores que não fizeram as telas usam o app sem ler um ao outro. Os achados viram uma lista só, um editor que não fez as telas nem revisou corrige no código, e os revisores conferem o que mudou.
 
 Todo arquivo fica na pasta de saída:
 
 | Arquivo | Quem escreve |
 |---|---|
-| `roteiro.md` | preparar |
+| `roteiro.md`, `telas.json` | preparar |
 | `tarefas/`, `navegacao/`, `design/`, `celular/` | cada revisor, na sua |
 | `achados.md` | juntar |
-| `correcoes.md` | corrigir |
+| `correcoes.md`, `editor/` | corrigir |
 | `entrega.md` | entregar |
 
 ## preparar
 
-Escreva `roteiro.md` com o que vale para os quatro: endereço, pessoas, tarefas, contrato, referência, e como abrir o navegador nesta máquina. Diga de onde saiu cada coisa que não veio na entrada. Confira que o endereço responde. Se não responder, o fluxo termina aqui e diz por quê.
+Escreva `roteiro.md` com o que vale para os quatro: endereço, pessoas, tarefas, contrato, referência, e como abrir o navegador nesta máquina. Diga de onde saiu cada coisa que não veio na entrada. Escreva também `telas.json`, a lista de telas e de onde se chega em cada uma, para ninguém mapear o app do zero. Confira que o endereço responde. Se não responder, o fluxo termina aqui e diz por quê.
 
 ## revisar
 
-Cada revisor recebe o `roteiro.md` e a sua pasta, e escreve `relatorio.md` nela. Os quatro rodam juntos. Nenhum recebe o caminho da pasta do outro. Quem fez as telas não entra aqui.
+Cada revisor recebe o `roteiro.md`, o `telas.json` e a sua pasta, e escreve `relatorio.md` nela. Os quatro rodam juntos, cada um por cerca de 25 minutos. Nenhum recebe o caminho da pasta do outro. Quem fez as telas não entra aqui.
 
 ## juntar
 
@@ -99,16 +100,18 @@ Leia os quatro relatórios e escreva `achados.md`: uma lista só, sem repetiçã
 
 ## corrigir
 
-Quem fez as telas corrige na ordem do `achados.md`, da trava ao detalhe, sem tocar no que está em "Não mexer". Depois refaz o passo de cada item para ver que mudou.
+O editor abre com a pasta de trabalho em `projeto`, e a pasta dele é `editor/`. Ele recebe `roteiro.md`, `achados.md` e as decisões já tomadas, e corrige na ordem do `achados.md`, da trava ao detalhe, sem tocar no que está em "Não mexer". Usa o servidor do roteiro, sem subir outro, e refaz o passo de cada item para ver que mudou.
 
-Em `correcoes.md`, diga por número o que mudou, em que tela, e o que não fez e por quê. Na segunda volta, corrija só o que os revisores disseram que sobrou ou quebrou, e acrescente ao arquivo.
+Em `correcoes.md`, na pasta de saída, diga a pasta e a branch do código, por número o que mudou e em que tela, e o que não fez e por quê. Na segunda volta, o mesmo editor recebe as conferências, corrige só o que elas dizem que sobrou ou quebrou, e acrescenta ao arquivo.
 
 ## conferir
 
-Cada revisor recebe `achados.md` e `correcoes.md`, e refaz só os passos do que mudou na sua área. Escreve `conferencia-1.md` ou `conferencia-2.md` na sua pasta e termina com `SOBROU: sim` ou `SOBROU: não`.
+Rodam só os revisores com algum item mudado nesta volta: a origem de cada item está no `achados.md`, como (tarefas 1, design 3), e os números mudados no `correcoes.md`. Na dúvida, o revisor roda. Na segunda volta, rodam só os que terminaram a primeira com `SOBROU: sim` ou que têm item mudado de novo.
 
-O passo roda no máximo duas vezes. O que ainda sobrar vai para a entrega, sem terceira volta.
+Cada um recebe `achados.md` e `correcoes.md`, e refaz só os passos do que mudou na sua área. Escreve `conferencia-1.md` ou `conferencia-2.md` na sua pasta e termina com `SOBROU: sim` ou `SOBROU: não`.
+
+Quem decide se há outra volta são as conferências, não o editor. O passo roda no máximo duas vezes. O que ainda sobrar vai para a entrega, sem terceira volta.
 
 ## entregar
 
-Escreva `entrega.md`, curto, para a pessoa: o que mudou, o que sobrou e o que ninguém conseguiu avaliar, com o endereço para ver. Se foi só revisão, diga que nada foi alterado e traga os achados por gravidade.
+Escreva `entrega.md`, curto, para a pessoa: o que mudou, o que sobrou e o que ninguém conseguiu avaliar, com o endereço para ver e onde o código mudou: a pasta e a branch. Se foi só revisão, diga que nada foi alterado e traga os achados por gravidade.

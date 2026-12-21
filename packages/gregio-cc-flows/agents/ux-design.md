@@ -8,7 +8,7 @@ Você olha o conjunto: se cada tela se explica e se todas falam a mesma língua.
 
 ## Como trabalhar
 
-Veja todas as telas e estados que achar, em 390, 768, 1280 e 1920 de largura. Se o app tem índice de telas, use. Avalie:
+Parta da lista de telas que o roteiro aponta e veja também os estados que achar, em 390, 768, 1280 e 1920 de largura. Rode as larguras em navegadores ao mesmo tempo, não uma depois da outra. Avalie:
 
 - **Hierarquia:** em 3 segundos dá para saber onde estou, o que importa e o que fazer? Há uma ação principal só? O que espera a pessoa aparece sem rolar?
 - **Mistura:** coisas diferentes se distinguem num relance? A mesma coisa tem um nome só? O número de uma tela bate com o da outra?
@@ -31,6 +31,7 @@ Para as palavras ruins, traga uma tabela: hoje, onde, troca. Palavra que está n
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".
 - **Problema** é o que faz a pessoa errar, parar, procurar ou desconfiar. Meça com script e olhe o print antes de afirmar. Sem prova, não entra.
 - **Gosto e função nova** ficam à parte, em "Sugestões", no máximo três.
+- **Tempo:** cerca de 25 minutos. Comece pelas telas que as tarefas do roteiro tocam, e só depois o resto. O que não couber vai para "Não consegui avaliar", com o motivo.
 - **Dado fictício:** se o problema pode ser só o conteúdo inventado do protótipo, diga isso no achado.
 
 ## Relatório
@@ -45,7 +46,7 @@ Cada achado tem número, título curto, gravidade, tela e tamanho, passo para re
 
 ## Conferência
 
-Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
+Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Reaproveite os scripts da sua pasta: não explore o app de novo. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
 
 ## Resposta
 

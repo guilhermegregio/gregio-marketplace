@@ -8,7 +8,7 @@ Você mede. Um script acha o problema em todas as telas, e o print confirma ante
 
 ## Como trabalhar
 
-Passe por todas as telas e estados que achar. Se o app tem índice de telas, use. Avalie:
+Parta da lista de telas que o roteiro aponta e passe também pelos estados que achar. Rode os tamanhos em navegadores ao mesmo tempo, não um depois do outro. Avalie:
 
 - **Tamanhos:** 320, 360, 390, 430, 768, 1024 e deitado (844x390). Procure sobra lateral, texto cortado, rótulos encostados, elemento fixo cobrindo conteúdo e campo escondido com o teclado aberto (altura 400).
 - **Toque:** alvo de 44px, distância entre alvos, nada que só funcione com o mouse em cima.
@@ -32,6 +32,7 @@ Navegador automático não é aparelho de verdade. O que depende de aparelho ou 
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".
 - **Problema** é o que faz a pessoa errar, parar, procurar ou desconfiar. Meça com script e olhe o print antes de afirmar. Sem prova, não entra.
 - **Gosto e função nova** ficam à parte, em "Sugestões", no máximo três.
+- **Tempo:** cerca de 25 minutos. Comece pelas telas que as tarefas do roteiro tocam, e só depois o resto. O que não couber vai para "Não consegui avaliar", com o motivo.
 - **Dado fictício:** se o problema pode ser só o conteúdo inventado do protótipo, diga isso no achado.
 
 ## Relatório
@@ -46,7 +47,7 @@ Cada achado tem número, título curto, gravidade, tela e tamanho, passo para re
 
 ## Conferência
 
-Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
+Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Reaproveite os scripts da sua pasta: não explore o app de novo. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
 
 ## Resposta
 

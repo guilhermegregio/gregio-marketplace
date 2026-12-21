@@ -39,7 +39,8 @@ Use uma porta livre e diga `127.0.0.1` no comando do app (`--host 127.0.0.1`, `-
 Repita até acabar: pegue os passos que ainda não terminaram e cujos `depende_de` já terminaram. Todos esses podem rodar juntos.
 
 - **`pulado: true`:** não rode. Conta como terminado.
-- **`agentes`:** abra todos do passo ao mesmo tempo (seção 4). O passo termina quando todos terminam.
+- **`agentes`:** abra todos do passo ao mesmo tempo (seção 4). O passo termina quando todos terminam. Se o texto do passo diz que só parte deles roda nesta volta, abra só esses: os outros contam como terminados. Na dúvida, abra.
+- **`fica_aberto: true`:** o agente não fecha ao terminar. Na volta seguinte, o mesmo agente recebe o pedido novo (seções 5 e 6). Ele fecha só no `arrumar`.
 - **`$entrada`** no lugar do agente: use o valor da entrada. Se está vazio, faça você o passo, pelo texto dele, e escreva `$SAIDA/fim-<passo>-<volta>.md` com um resumo.
 - **`skill`:** chame a skill com a tool Skill e escreva o `fim-` do passo.
 - **`parada`:** mostre à pessoa o que o texto do passo pede e espere a resposta dela. Não decida por ela. Guarde a resposta em `$SAIDA/decisao-<passo>-<volta>.md`.
@@ -72,7 +73,9 @@ Rode uma vez por agente do passo:
 node "$PACOTE/scripts/executar.js" agente "$SAIDA" "<pacote:agente>" --passo <id> --volta <n> --pasta "<pasta>" --cwd "<projeto>"
 ```
 
-O script abre uma aba para o fluxo, sem tirar o foco da pessoa, e um pane por agente. Usa `herdr agent start` com nome único e `herdr agent prompt`, e só volta quando o agente começou a trabalhar. Se falhar, leia o pane antes de tentar de novo.
+`--cwd` é a pasta de trabalho do agente: a que o texto do passo diz, ou a do projeto em que você está. O script abre uma aba para o fluxo, sem tirar o foco da pessoa, e um pane por agente. Usa `herdr agent start` com nome único e `herdr agent prompt`, e só volta quando o agente começou a trabalhar. Se falhar, leia o pane antes de tentar de novo.
+
+Num passo com `fica_aberto`, o mesmo comando, na volta seguinte, manda o pedido novo ao agente que já está aberto e responde `CONTINUA <nome>`. Se ele caiu, abre outro.
 
 Com todos abertos, vigie com a **tool Monitor**, com `timeout_ms` de 1800000:
 
@@ -97,7 +100,7 @@ Quem termina é fechado na hora, menos o último aberto do fluxo, que segura a a
 
 **Agente que pergunta.** Leia com `herdr agent read <nome> --source recent-unwrapped --lines 60`. Se o herdr recusar, porque o agente não está parado, use `--source visible`. Se o contrato, o roteiro ou as entradas respondem, responda e diga de onde tirou: `herdr agent prompt <nome> "<resposta>"`. Se não respondem, leve a pergunta à pessoa. Pedido de permissão vai sempre para ela: não aprove no lugar dela. Os outros agentes seguem enquanto isso.
 
-Quando o passo termina, abra os agentes do seguinte e depois feche o que ainda estiver aberto do anterior, nessa ordem, para a aba não sumir:
+Quando o passo termina, abra os agentes do seguinte e depois feche o que ainda estiver aberto do anterior, menos quem tem `fica_aberto`, nessa ordem, para a aba não sumir:
 
 ```bash
 node "$PACOTE/scripts/executar.js" fechar "$SAIDA" <nome> <nome>
@@ -108,6 +111,8 @@ node "$PACOTE/scripts/executar.js" fechar "$SAIDA" <nome> <nome>
 Use a tool Agent, com o `pacote:agente` em `subagent_type`. Mande todos os do passo na mesma mensagem, para rodarem juntos. O texto é só: `Leia <pedido> e faça o que ele pede.`
 
 Se esse tipo de agente não aparece na sessão, use `general-purpose` com: `Leia <$SAIDA/definicao/pacote/agents/agente.md> e siga como seu jeito de trabalhar. Depois leia <pedido> e faça o que ele pede.`
+
+Num passo com `fica_aberto`, mande a volta seguinte ao mesmo subagente com SendMessage: `Leia <pedido da volta> e faça o que ele pede.` Sem herdr, a pasta de trabalho é a da sessão: passe a do texto do passo no pedido, com `--nota`.
 
 O subagente avisa sozinho quando termina. Se voltou sem o arquivo `fim-`, leia a resposta: ou é pergunta, e vale a regra da seção 5, ou ele esqueceu, e você pede o arquivo com SendMessage.
 

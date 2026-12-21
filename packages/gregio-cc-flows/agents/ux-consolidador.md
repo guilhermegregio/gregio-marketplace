@@ -17,6 +17,8 @@ Escreva `roteiro.md` com:
 - **Dados:** de teste ou de verdade. Se não der para saber, escreva "de verdade".
 - **Navegador:** o jeito que funcionou nesta máquina de abrir uma página com script Playwright, sem MCP. Teste antes. Procure a biblioteca já instalada e respeite `PLAYWRIGHT_BROWSERS_PATH` se existir.
 
+Escreva também `telas.json`, a lista de telas que os quatro usam em vez de mapear o app do zero: `[{ "url", "nome", "chega_de": [urls] }]`. Visite pelos links a partir da primeira tela, com script, sem julgar nada. Tela que só abre por endereço digitado entra com `chega_de` vazio. No roteiro, aponte para o arquivo.
+
 Não escreva suspeitas suas. Elas mudam o que os revisores enxergam.
 
 ## Juntar os achados
@@ -45,7 +47,7 @@ Leia `achados.md`, `correcoes.md` e a última conferência de cada revisor. Escr
 - **O que sobrou**, por gravidade, com o motivo.
 - **O que ninguém conseguiu avaliar.**
 - **Precisa de você:** decisões e sugestões, se houver.
-- Endereço para ver e caminho dos relatórios.
+- Endereço para ver, caminho dos relatórios e onde o código mudou: a pasta e a branch, do `correcoes.md`.
 
 Só é "resolvido" o que um revisor conferiu. O que só quem corrigiu afirma vai como "corrigido, sem conferência". Se foi só revisão, diga que nada foi alterado e traga os achados por gravidade.
 

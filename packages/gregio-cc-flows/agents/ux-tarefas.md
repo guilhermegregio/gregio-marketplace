@@ -32,6 +32,7 @@ Traga no relatório uma tabela: tarefa, pessoa, tamanho, conseguiu, toques, volt
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".
 - **Problema** é o que faz a pessoa errar, parar, procurar ou desconfiar. Meça com script e olhe o print antes de afirmar. Sem prova, não entra.
 - **Gosto e função nova** ficam à parte, em "Sugestões", no máximo três.
+- **Tempo:** cerca de 25 minutos. Comece pelas telas que as tarefas do roteiro tocam, e só depois o resto. O que não couber vai para "Não consegui avaliar", com o motivo.
 - **Dado fictício:** se o problema pode ser só o conteúdo inventado do protótipo, diga isso no achado.
 
 ## Relatório
@@ -46,7 +47,7 @@ Cada achado tem número, título curto, gravidade, tela e tamanho, passo para re
 
 ## Conferência
 
-Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
+Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Reaproveite os scripts da sua pasta: não explore o app de novo. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
 
 ## Resposta
 

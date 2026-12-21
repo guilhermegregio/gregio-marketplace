@@ -248,13 +248,25 @@ async function agente(saida, referencia, { passo, volta = '1', pasta, cwd = proc
   }
   const repetido = lerAbertos(saida).agentes.find((a) => a.fim === fim && pegar('pane', a.pane));
   if (repetido) throw new Error(`"${repetido.nome}" já está aberto para este pedido, no pane ${repetido.pane}. Se ele caiu, use "fechar" antes`);
+  const { pacote, fluxo } = lerJson(join(saida, 'execucao.json'));
+  const ficaAberto = Boolean(fluxo.passos.find((p) => p.id === passo)?.fica_aberto);
+
+  // Quem fica aberto recebe a volta seguinte na mesma conversa, sem perder o que já sabe.
+  const anterior = ficaAberto && lerAbertos(saida).agentes.find((a) => a.passo === passo && a.agente === referencia && pegar('agent', a.nome));
+  if (anterior) {
+    mudarAbertos(saida, (abertos) => {
+      Object.assign(abertos.agentes.find((a) => a.nome === anterior.nome), { volta: Number(volta), fim });
+    });
+    herdr('agent', 'prompt', anterior.nome, `Leia ${arquivoDoPedido} e faça o que ele pede.`, '--wait', '--until', 'working', '--timeout', '20000');
+    console.log(`CONTINUA ${anterior.nome} pane ${anterior.pane}`);
+    return 0;
+  }
 
   // O herdr pede nome único, começando por letra e com até 32 caracteres.
   const curto = referencia.split(':')[1].toLowerCase();
   const chave = createHash('sha1').update(fim).digest('hex').slice(0, 6);
   const nome = `${curto.replace(/^[^a-z]+/, '').slice(0, 24) || 'agente'}-${chave}`;
-  const { pacote } = lerJson(join(saida, 'execucao.json'));
-  const aberto = abrirAnotado(saida, 'agentes', { nome, passo, volta: Number(volta), agente: referencia, fim }, cwd);
+  const aberto = abrirAnotado(saida, 'agentes', { nome, passo, volta: Number(volta), agente: referencia, fim, ...(ficaAberto && { fica_aberto: true }) }, cwd);
   herdr('agent', 'start', nome, '--kind', 'claude', '--pane', aberto.pane, '--timeout', '60000', '--',
     '--plugin-dir', join(saida, 'definicao', pacote), '--agent', referencia, '--add-dir', saida);
   // Esperar "working" prova que o pedido foi enviado, e não só digitado.
@@ -263,19 +275,22 @@ async function agente(saida, referencia, { passo, volta = '1', pasta, cwd = proc
   return 0;
 }
 
-/** Quem já teve o fim avisado numa vigia anterior. Rearmar o Monitor não repete o aviso. */
+/** Os pedidos (pelo arquivo de fim) que já foram avisados numa vigia anterior. Rearmar o Monitor não repete o aviso. */
 function jaAvisados(saida) {
   const log = join(saida, 'eventos.log');
   if (!existsSync(log)) return new Set();
   const linhas = readFileSync(log, 'utf8').split('\n');
-  return new Set(linhas.map((l) => /^\S+ (?:TERMINOU|CAIU) (\S+)/.exec(l)?.[1]).filter(Boolean));
+  return new Set(linhas.map((l) => /^\S+ (?:TERMINOU \S+ |CAIU .* sem )(\S+)$/.exec(l)?.[1]).filter(Boolean));
 }
 
-/** Fecha quem terminou, se ainda resta outro pane do fluxo: o último segura a aba até o passo seguinte abrir os seus. */
+/**
+ * Fecha quem terminou, se ainda resta outro pane do fluxo: o último segura a aba até o passo
+ * seguinte abrir os seus. Quem fica aberto entre as voltas só fecha no arrumar.
+ */
 function fecharSeSobraOutro(saida, nome) {
   const { agentes, servidores } = lerAbertos(saida);
   const item = agentes.find((a) => a.nome === nome);
-  if (!item || agentes.length + servidores.length < 2) return;
+  if (!item || item.fica_aberto || agentes.length + servidores.length < 2) return;
   try {
     const aviso = fecharPane(item);
     if (aviso) return console.log(`NÃO FECHEI ${nome}: ${aviso}`);
@@ -302,8 +317,9 @@ async function vigiar(saida) {
     const agentes = lerAbertos(saida).agentes;
     const ativos = [];
     for (const { nome, pane, fim } of agentes) {
-      const visto = vistos.get(nome) ?? { desde: Date.now(), estado: null, avisou: null, sumiu: 0, acabou: avisados.has(nome) };
-      vistos.set(nome, visto);
+      // Um agente que fica aberto atende um pedido por volta: o que conta é o arquivo de fim.
+      const visto = vistos.get(fim) ?? { desde: Date.now(), estado: null, avisou: null, sumiu: 0, acabou: avisados.has(fim) };
+      vistos.set(fim, visto);
       if (visto.acabou) continue;
       const avisar = (evento, resto) => {
         if (visto.avisou === evento) return;

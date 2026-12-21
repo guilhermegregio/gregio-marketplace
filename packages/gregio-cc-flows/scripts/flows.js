@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const CAMPOS = {
   fluxo: ['nome', 'rotulo', 'para_que', 'entradas', 'passos', 'entrega'],
   entrada: ['nome', 'descricao', 'obrigatoria', 'padrao'],
-  passo: ['id', 'rotulo', 'agentes', 'skill', 'parada', 'depende_de', 'pula_se', 'repete'],
+  passo: ['id', 'rotulo', 'agentes', 'skill', 'parada', 'depende_de', 'pula_se', 'repete', 'fica_aberto'],
   repete: ['volta_para', 'enquanto', 'maximo'],
 };
 const TIPOS = ['agentes', 'skill', 'parada'];
@@ -56,6 +56,7 @@ export function ler(arquivo) {
       depende_de: p.depende_de ?? [],
       pula_se: p.pula_se ?? null,
       repete: p.repete ?? null,
+      fica_aberto: p.fica_aberto ?? false,
       texto: secoes.get(p.id),
     })),
   };
@@ -195,6 +196,9 @@ function validar(fluxo, secoes, nomeDoArquivo) {
           falhar(`${onde}agente "${ref}" precisa ser "pacote:nome" ou "$entrada"`);
         }
       }
+    }
+    if ('fica_aberto' in passo && (typeof passo.fica_aberto !== 'boolean' || !('agentes' in passo))) {
+      falhar(`${onde}"fica_aberto" precisa ser true ou false, e só vale em passo com agentes`);
     }
     if ('pula_se' in passo && typeof entradas.get(passo.pula_se)?.padrao !== 'boolean') {
       falhar(`${onde}"pula_se" precisa do nome de uma entrada com padrao true ou false`);

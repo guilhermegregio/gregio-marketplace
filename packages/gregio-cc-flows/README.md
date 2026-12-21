@@ -15,7 +15,9 @@ Quatro revisores que não fizeram as telas usam um app ou protótipo que já est
 | `ux-design` | Hierarquia, consistência, texto e estados |
 | `ux-celular` | Celular, teclado, leitor de tela, contraste e robustez |
 
-O `ux-consolidador` prepara o roteiro, junta os achados numa lista por gravidade e escreve a entrega. Quem fez as telas corrige, e os revisores conferem o que mudou, até duas vezes. Com `so_revisar`, nada é alterado.
+O `ux-consolidador` prepara o roteiro e a lista de telas, junta os achados numa lista por gravidade e escreve a entrega.
+
+O `ux-editor` corrige no código do app. Ele é sempre novo: não fez as telas nem revisou, então corrige sem defender o que existe. Trabalha onde o app já está, se é uma worktree, uma branch de feature ou uma pasta sem git. Se o app está na branch principal de um repositório do kb, a skill cria uma worktree com `wtree` e sobe um servidor só para ela. Ele fica aberto entre as voltas, e os revisores das áreas que mudaram conferem, até duas vezes. Nada vai para commit. Com `so_revisar`, nada é alterado.
 
 Só `endereco` é obrigatório. As outras entradas estão em [flows/revisar-ux.md](flows/revisar-ux.md).
 
@@ -35,7 +37,7 @@ A skill entende o pedido, preenche as entradas e roda o fluxo na sessão:
 - **App parado**: sobe o servidor, só em `127.0.0.1`.
 - **No fim**, fecha os panes, a aba e o servidor que abriu, e só eles.
 
-Tudo fica na pasta de saída: roteiro, relatórios, prints, `achados.md` e `entrega.md`. Se a execução parar no meio, peça para continuar com a mesma pasta. O que já terminou não roda de novo.
+Tudo fica na pasta de saída: roteiro, relatórios, prints, `achados.md`, `correcoes.md` e `entrega.md`. Se a execução parar no meio, peça para continuar com a mesma pasta. O que já terminou não roda de novo.
 
 Precisa de Linux ou macOS e do Playwright instalado na máquina.
 

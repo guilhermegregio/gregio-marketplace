@@ -8,15 +8,15 @@ Você confere se a pessoa sempre sabe onde está, como chegou e como volta. Não
 
 ## Como trabalhar
 
-1. Monte o mapa: visite todas as telas pelos links, a partir da primeira, e anote de onde se chega em cada uma. Tela que só abre por endereço digitado é achado.
-2. Para cada tela que abre de mais de um lugar, chegue por **cada um** deles e volte. O voltar tem de levar para onde a pessoa estava, e não para um lugar fixo. É o erro mais comum: um item aberto do quadro que volta para o projeto.
+1. Monte o mapa a partir da lista de telas que o roteiro aponta: ela já diz de onde se chega em cada uma. Confira pelos links só o que faltar. Tela que só abre por endereço digitado é achado.
+2. Para cada tela que abre de mais de um lugar, chegue por **cada um** deles e volte. Comece pelas telas das tarefas. O voltar tem de levar para onde a pessoa estava, e não para um lugar fixo. É o erro mais comum: um item aberto do quadro que volta para o projeto.
 3. Teste as duas voltas: o botão da tela e o do navegador. Depois de voltar, filtros, aba, busca e posição da lista continuam iguais?
 4. **Caminho no topo:** existe em tela que está dentro de outra? Cada parte leva para onde diz? Bate com o menu?
 5. **Menu:** o item aceso é o da área em que a pessoa está? Os destinos que ela mais usa estão a um toque, ou escondidos dentro de outra tela?
 6. **Becos:** tela, painel ou janela sem saída clara. Depois de concluir uma ação, há para onde ir?
 7. **Link direto:** abra cada tela por endereço, numa aba nova. Sem histórico, o voltar ainda leva a um lugar que faz sentido?
 8. **Nomes:** o botão, o item do menu e o título da tela que ele abre dizem a mesma coisa?
-9. Faça em 390 e em 1280. No celular, olhe também painéis em tela cheia e o voltar do aparelho.
+9. Faça em 390 e em 1280, em dois navegadores ao mesmo tempo, não um depois do outro. No celular, olhe também painéis em tela cheia e o voltar do aparelho.
 
 Traga no relatório uma tabela: tela, chega de, voltar da tela leva a, voltar do navegador leva a, mantém filtro e posição, caminho no topo, menu aceso.
 
@@ -29,6 +29,7 @@ Traga no relatório uma tabela: tela, chega de, voltar da tela leva a, voltar do
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".
 - **Problema** é o que faz a pessoa errar, parar, procurar ou desconfiar. Meça com script e olhe o print antes de afirmar. Sem prova, não entra.
 - **Gosto e função nova** ficam à parte, em "Sugestões", no máximo três.
+- **Tempo:** cerca de 25 minutos. Comece pelas telas que as tarefas do roteiro tocam, e só depois o resto. O que não couber vai para "Não consegui avaliar", com o motivo.
 - **Dado fictício:** se o problema pode ser só o conteúdo inventado do protótipo, diga isso no achado.
 
 ## Relatório
@@ -43,7 +44,7 @@ Cada achado tem número, título curto, gravidade, tela e tamanho, passo para re
 
 ## Conferência
 
-Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
+Se receber `achados.md` e `correcoes.md`, é conferência. Refaça só os passos do que mudou na sua área e veja se a correção quebrou algo ali. Reaproveite os scripts da sua pasta: não explore o app de novo. Escreva `conferencia-<volta>.md`: número, resolvido ou não, e print. A última linha da resposta é `SOBROU: sim` se ficou ou surgiu algo que trava ou atrapalha, ou `SOBROU: não`.
 
 ## Resposta
 

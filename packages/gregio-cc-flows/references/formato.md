@@ -75,6 +75,9 @@ Campos que podem faltar:
 - `depende_de`: ids que precisam terminar antes. Sem ele, o passo começa logo. Passos que não dependem um do outro podem rodar juntos.
 - `pula_se`: nome de uma entrada de `true` ou `false`. Se for `true`, o passo não roda, e conta como terminado para quem depende dele.
 - `repete`: `volta_para` (um passo que vem antes, ou o próprio), `enquanto` (a condição, em texto) e `maximo`.
+- `fica_aberto`: `true` ou `false`, só em passo com `agentes`. Com `true`, o agente não fecha ao terminar: na volta seguinte recebe o pedido novo na mesma conversa, sem perder o que já sabe. Fecha no fim do fluxo. Serve para quem mexe em algo grande, como código, e é refeito a cada volta.
+
+**Só parte dos agentes:** a seção do passo pode dizer quais agentes da lista rodam numa volta, por algo que os passos anteriores escreveram. Os que não rodam contam como terminados. Sem essa regra no texto, rodam todos.
 
 **Repetição:** ao fim do passo, se a condição vale, o fluxo volta e refaz tudo de `volta_para` até ali. `maximo` é quantas vezes o passo roda ao todo, contando a primeira. Chegou no máximo, o fluxo segue com o que sobrou. Quem depende do passo só começa quando a repetição acaba.
 

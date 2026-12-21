@@ -30,6 +30,7 @@ passos:
   - id: fazer
     rotulo: Fazer
     agentes: [a:feitor, $quem]
+    fica_aberto: true
   - id: revisar
     rotulo: Revisar
     skill: b:olhar
@@ -90,8 +91,9 @@ test('fluxo certo passa, com agente e skill de outros pacotes', () => {
   assert.deepEqual(fluxo.passos[1], {
     id: 'revisar', rotulo: 'Revisar', tipo: 'skill', agentes: [], skill: 'b:olhar', parada: null,
     depende_de: ['fazer'], pula_se: 'rapido',
-    repete: { volta_para: 'fazer', enquanto: 'sobrou: algo', maximo: 2 }, texto: 'Revise.',
+    repete: { volta_para: 'fazer', enquanto: 'sobrou: algo', maximo: 2 }, fica_aberto: false, texto: 'Revise.',
   });
+  assert.equal(fluxo.passos[0].fica_aberto, true);
   assert.deepEqual(fluxo.passos.map((p) => p.tipo), ['agentes', 'skill', 'parada']);
 });
 
@@ -117,6 +119,8 @@ const FALHAS = [
   ['passo com dois tipos', 'parada: A pessoa aprova', 'parada: A pessoa aprova\n    skill: b:olhar', /passo "aprovar": precisa de um, e só um/],
   ['entrada sem padrão', '    padrao: ""\n', '', /entrada "quem": não é obrigatória e não diz o "padrao"/],
   ['pula_se sem entrada de sim ou não', 'pula_se: rapido', 'pula_se: quem', /"pula_se" precisa/],
+  ['fica_aberto que não é sim ou não', 'fica_aberto: true', 'fica_aberto: sempre', /"fica_aberto" precisa ser true ou false/],
+  ['fica_aberto sem agentes', 'skill: b:olhar\n', 'skill: b:olhar\n    fica_aberto: true\n', /passo "revisar": "fica_aberto" precisa/],
   ['passo sem explicação', '## aprovar', '## outro', /passo "aprovar": falta a explicação/],
   ['campo desconhecido', 'depende_de: [revisar]', 'dependede: [revisar]', /campo desconhecido "dependede"/],
   ['nome diferente do arquivo', 'nome: exemplo', 'nome: outro', /diferente do nome do arquivo/],

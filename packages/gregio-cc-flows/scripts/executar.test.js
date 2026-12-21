@@ -82,7 +82,7 @@ test('comecar preenche os padrões, copia a definição e não recomeça', () =>
   const r = t.comecar();
   passou(r);
   const s = JSON.parse(r.stdout);
-  assert.equal(s.entradas.quem_corrige, '');
+  assert.equal(s.entradas.projeto, '');
   assert.equal(s.entradas.pasta_saida, t.saida);
   assert.deepEqual(s.passos.filter((p) => p.pulado).map((p) => p.id), ['corrigir', 'conferir']);
   assert.ok(existsSync(join(t.saida, 'definicao/gregio-cc-flows/agents/ux-tarefas.md')));
@@ -116,7 +116,7 @@ test('pedido leva o texto do passo, as entradas preenchidas e o arquivo de fim',
   for (const parte of ['so_revisar: true', 'dados de teste', 'Os quatro rodam juntos', join(pasta, 'fim-revisar-1.md'), 'entradas.json']) {
     assert.ok(texto.includes(parte), parte);
   }
-  assert.ok(!texto.includes('quem_corrige'), 'entrada vazia não entra');
+  assert.ok(!texto.includes('projeto'), 'entrada vazia não entra');
   assert.match(t.rodar(...args, '--ler', join(t.saida, 'nada.md')).stderr, /não existe/);
   assert.match(t.rodar('pedido', t.saida, '--passo', 'xis', '--pasta', pasta).stderr, /"xis" não existe/);
 });
@@ -208,6 +208,44 @@ test('vigiar rearmado não repete quem terminou, sai no limite e não fecha o ú
   assert.match(r2.stdout, /NINGUÉM TRABALHANDO/);
   assert.ok(!r2.stdout.includes('FECHADO'), r2.stdout);
   assert.equal(t.abertos().agentes.length, 1);
+});
+
+test('editor fica aberto entre as voltas e recebe o pedido seguinte na mesma conversa', () => {
+  const t = montar({ endereco: 'http://127.0.0.1:1/', so_revisar: false });
+  t.comecar();
+  passou(t.rodar(...t.pedir('tarefas')));
+  mkdirSync(join(t.saida, 'editor'));
+  writeFileSync(join(t.saida, 'editor/pedido-corrigir-1.md'), 'x');
+  const abrir = ['agente', t.saida, 'gregio-cc-flows:ux-editor', '--passo', 'corrigir', '--pasta', join(t.saida, 'editor')];
+  passou(t.rodar(...abrir));
+  const editor = t.abertos().agentes.find((a) => a.passo === 'corrigir');
+  assert.equal(editor.fica_aberto, true);
+
+  // Termina a volta 1 com outro agente ainda aberto: mesmo assim não fecha.
+  writeFileSync(join(t.saida, 'editor/fim-corrigir-1.md'), 'x');
+  t.mudar((e) => { e.panes.find((p) => p.agente === editor.nome).status = 'idle'; });
+  const r = spawnSync(process.execPath, [SCRIPT, 'vigiar', t.saida], { encoding: 'utf8', env: { ...t.env, FLUXO_VIGIA_MS: '300' } });
+  assert.match(r.stdout, new RegExp(`TERMINOU ${editor.nome}`));
+  assert.ok(!r.stdout.includes(`FECHADO ${editor.nome}`), r.stdout);
+
+  // Volta 2: o mesmo agente, no mesmo pane, com o pedido novo.
+  const panes = t.herdr().panes.length;
+  writeFileSync(join(t.saida, 'editor/pedido-corrigir-2.md'), 'x');
+  const continua = t.rodar(...abrir, '--volta', '2');
+  passou(continua);
+  assert.match(continua.stdout, new RegExp(`CONTINUA ${editor.nome}`));
+  assert.equal(t.herdr().panes.length, panes);
+  const depois = t.abertos().agentes.find((a) => a.nome === editor.nome);
+  assert.equal(depois.volta, 2);
+  assert.equal(depois.fim, join(t.saida, 'editor/fim-corrigir-2.md'));
+  assert.ok(t.herdr().chamadas.some((c) => c[1] === 'prompt' && c[2] === editor.nome && c[3].includes('pedido-corrigir-2.md')));
+
+  // O fim da volta 1 já foi avisado; o da volta 2 é novo.
+  writeFileSync(join(t.saida, 'editor/fim-corrigir-2.md'), 'x');
+  t.mudar((e) => { e.panes.find((p) => p.agente === editor.nome).status = 'idle'; });
+  const r2 = spawnSync(process.execPath, [SCRIPT, 'vigiar', t.saida], { encoding: 'utf8', env: { ...t.env, FLUXO_VIGIA_MS: '300' } });
+  assert.match(r2.stdout, /fim-corrigir-2\.md/);
+  assert.ok(!r2.stdout.includes('fim-corrigir-1.md'), r2.stdout);
 });
 
 test('arrumar fecha o que abriu e deixa o que é dos outros', () => {
