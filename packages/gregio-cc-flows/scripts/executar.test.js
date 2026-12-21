@@ -171,11 +171,43 @@ test('vigiar avisa quem terminou, perguntou, parou e caiu', async () => {
   await ate(new RegExp(`PAROU ${c}`));
   await ate(new RegExp(`CAIU ${d}`));
   assert.equal(texto.split('PERGUNTOU').length, 2, 'avisa uma vez só');
+  await ate(new RegExp(`FECHADO ${a}`));
+  assert.ok(!t.abertos().agentes.some((x) => x.nome === a), 'quem terminou sai dos abertos');
+  assert.ok(!t.herdr().panes.some((p) => p.agente === a), 'e o pane dele fecha');
   writeFileSync(join(t.saida, 'design/fim-revisar-1.md'), 'x');
   writeFileSync(join(t.saida, 'celular/fim-revisar-1.md'), 'x');
   t.mudar((e) => e.panes.forEach((p) => { if (p.agente) p.status = 'idle'; }));
   assert.equal(await new Promise((ok) => { filho.on('exit', ok); }), 0);
   assert.match(texto, /NINGUÉM TRABALHANDO/);
+});
+
+test('vigiar rearmado não repete quem terminou, sai no limite e não fecha o último', async () => {
+  const t = montar();
+  t.comecar();
+  for (const p of ['tarefas', 'design']) passou(t.rodar(...t.pedir(p)));
+  const [a, b] = t.abertos().agentes.map((x) => x.nome);
+  // Uma vigia anterior já avisou o fim de "a", mas ele ainda está aberto.
+  writeFileSync(join(t.saida, 'tarefas/fim-revisar-1.md'), 'x');
+  writeFileSync(join(t.saida, 'eventos.log'), `2026-01-01T00:00:00.000Z TERMINOU ${a} ${join(t.saida, 'tarefas/fim-revisar-1.md')}\n`);
+  t.mudar((e) => { e.panes.find((p) => p.agente === a).status = 'idle'; });
+  const vigiar = () => spawnSync(process.execPath, [SCRIPT, 'vigiar', t.saida], {
+    encoding: 'utf8', env: { ...t.env, FLUXO_VIGIA_MS: '300' },
+  });
+  const r = vigiar();
+  passou(r);
+  assert.ok(!r.stdout.includes(`TERMINOU ${a}`), r.stdout);
+  assert.match(r.stdout, new RegExp(`^AINDA TRABALHANDO ${b}$`, 'm'));
+
+  // "b" termina sozinho: é o último aberto, então fica para segurar a aba.
+  writeFileSync(join(t.saida, 'design/fim-revisar-1.md'), 'x');
+  t.mudar((e) => { e.panes.find((p) => p.agente === b).status = 'idle'; });
+  t.rodar('fechar', t.saida, a);
+  const r2 = vigiar();
+  passou(r2);
+  assert.match(r2.stdout, new RegExp(`TERMINOU ${b}`));
+  assert.match(r2.stdout, /NINGUÉM TRABALHANDO/);
+  assert.ok(!r2.stdout.includes('FECHADO'), r2.stdout);
+  assert.equal(t.abertos().agentes.length, 1);
 });
 
 test('arrumar fecha o que abriu e deixa o que é dos outros', () => {

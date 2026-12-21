@@ -80,11 +80,15 @@ Com todos abertos, vigie com a **tool Monitor**, com `timeout_ms` de 1800000:
 node "$PACOTE/scripts/executar.js" vigiar "$SAIDA"
 ```
 
-Não use `run_in_background` no Bash: a pessoa não vê esse processo. Se o Monitor vencer, arme de novo. Ele repete quem já terminou e ainda está aberto.
+Não use `run_in_background` no Bash: a pessoa não vê esse processo. O `vigiar` sai sozinho aos 28 minutos, antes de o Monitor vencer, com `AINDA TRABALHANDO`: arme de novo. Ele não repete o que já avisou, porque lê o `eventos.log`.
+
+Quem termina é fechado na hora, menos o último aberto do fluxo, que segura a aba até o passo seguinte abrir os seus. Agente parado esperando os outros só ocupa memória.
 
 | Aviso | O que fazer |
 |---|---|
-| `TERMINOU <nome> <arquivo>` | Leia o arquivo |
+| `TERMINOU <nome> <arquivo>` | Leia o arquivo. Se vier `FECHADO <nome>` logo depois, ele já saiu da tela |
+| `NÃO FECHEI <nome>: <motivo>` | Ficou aberto. O `arrumar` tenta de novo no fim |
+| `AINDA TRABALHANDO <nomes>` | O tempo da vigia acabou. Arme o Monitor de novo |
 | `PERGUNTOU <nome>` | Há uma pergunta ou permissão na tela. Veja abaixo |
 | `PAROU <nome>` | Parou sem o arquivo de fim. Leia o pane: ou perguntou em texto, ou esqueceu o arquivo |
 | `CAIU <nome>` | O agente saiu. Leia o pane se ele ainda existe, `fechar` e abra de novo, uma vez. Caiu outra vez: diga à pessoa |
@@ -93,7 +97,7 @@ Não use `run_in_background` no Bash: a pessoa não vê esse processo. Se o Moni
 
 **Agente que pergunta.** Leia com `herdr agent read <nome> --source recent-unwrapped --lines 60`. Se o herdr recusar, porque o agente não está parado, use `--source visible`. Se o contrato, o roteiro ou as entradas respondem, responda e diga de onde tirou: `herdr agent prompt <nome> "<resposta>"`. Se não respondem, leve a pergunta à pessoa. Pedido de permissão vai sempre para ela: não aprove no lugar dela. Os outros agentes seguem enquanto isso.
 
-Quando o passo termina, abra os agentes do seguinte e depois feche os que acabaram, nessa ordem, para a aba não sumir:
+Quando o passo termina, abra os agentes do seguinte e depois feche o que ainda estiver aberto do anterior, nessa ordem, para a aba não sumir:
 
 ```bash
 node "$PACOTE/scripts/executar.js" fechar "$SAIDA" <nome> <nome>

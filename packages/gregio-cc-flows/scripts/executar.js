@@ -263,17 +263,46 @@ async function agente(saida, referencia, { passo, volta = '1', pasta, cwd = proc
   return 0;
 }
 
-/** Uma linha por mudança que pede ação. Sai quando não há mais ninguém trabalhando. */
+/** Quem já teve o fim avisado numa vigia anterior. Rearmar o Monitor não repete o aviso. */
+function jaAvisados(saida) {
+  const log = join(saida, 'eventos.log');
+  if (!existsSync(log)) return new Set();
+  const linhas = readFileSync(log, 'utf8').split('\n');
+  return new Set(linhas.map((l) => /^\S+ (?:TERMINOU|CAIU) (\S+)/.exec(l)?.[1]).filter(Boolean));
+}
+
+/** Fecha quem terminou, se ainda resta outro pane do fluxo: o último segura a aba até o passo seguinte abrir os seus. */
+function fecharSeSobraOutro(saida, nome) {
+  const { agentes, servidores } = lerAbertos(saida);
+  const item = agentes.find((a) => a.nome === nome);
+  if (!item || agentes.length + servidores.length < 2) return;
+  try {
+    const aviso = fecharPane(item);
+    if (aviso) return console.log(`NÃO FECHEI ${nome}: ${aviso}`);
+    tirar(saida, 'agentes', nome);
+    console.log(`FECHADO ${nome}`);
+  } catch (erro) {
+    // Erro do herdr não quer dizer que o pane sumiu: fica anotado para o arrumar.
+    console.log(`NÃO FECHEI ${nome}: ${erro.message.split('\n')[0]}`);
+  }
+}
+
+/**
+ * Uma linha por mudança que pede ação. Sai quando não há mais ninguém trabalhando, ou ao
+ * passar do limite, antes de o Monitor vencer: aí diz quem ainda trabalha, para rearmar.
+ */
 async function vigiar(saida) {
   const intervalo = ms('FLUXO_INTERVALO_MS', 3000);
   const paciencia = ms('FLUXO_PACIENCIA_MS', 20000);
+  const limite = Date.now() + ms('FLUXO_VIGIA_MS', 28 * 60000);
+  const avisados = jaAvisados(saida);
   const vistos = new Map();
   let falhas = 0;
   for (;;) {
     const agentes = lerAbertos(saida).agentes;
-    let trabalhando = 0;
+    const ativos = [];
     for (const { nome, pane, fim } of agentes) {
-      const visto = vistos.get(nome) ?? { desde: Date.now(), estado: null, avisou: null, sumiu: 0 };
+      const visto = vistos.get(nome) ?? { desde: Date.now(), estado: null, avisou: null, sumiu: 0, acabou: avisados.has(nome) };
       vistos.set(nome, visto);
       if (visto.acabou) continue;
       const avisar = (evento, resto) => {
@@ -289,14 +318,14 @@ async function vigiar(saida) {
         falhas = 0;
       } catch (erro) {
         if (++falhas === 5) console.log(`HERDR NÃO RESPONDE ${erro.message.split('\n')[0]}`);
-        trabalhando++;
+        ativos.push(nome);
         continue;
       }
       if (!atual) {
         // Terminar e fechar o Claude é fim normal. Sem o arquivo de fim, caiu.
         if (existsSync(fim)) avisar('TERMINOU', fim);
         else if (++visto.sumiu < 2) {
-          trabalhando++;
+          ativos.push(nome);
           continue;
         } else avisar('CAIU', `pane ${pane}, sem ${fim}`);
         visto.acabou = true;
@@ -310,15 +339,20 @@ async function vigiar(saida) {
       if (parado && existsSync(fim)) {
         avisar('TERMINOU', fim);
         visto.acabou = true;
+        fecharSeSobraOutro(saida, nome);
         continue;
       }
-      trabalhando++;
+      ativos.push(nome);
       if (estado === 'blocked') avisar('PERGUNTOU', `pane ${pane}`);
       // Entre dois turnos o agente fica parado por instantes. Só vale parado de verdade.
       else if (estado !== 'working' && Date.now() - visto.desde >= paciencia) avisar('PAROU', `pane ${pane}, sem ${fim}`);
     }
-    if (!trabalhando) {
+    if (!ativos.length) {
       console.log('NINGUÉM TRABALHANDO');
+      return 0;
+    }
+    if (Date.now() >= limite) {
+      console.log(`AINDA TRABALHANDO ${ativos.join(' ')}`);
       return 0;
     }
     await esperar(intervalo);
