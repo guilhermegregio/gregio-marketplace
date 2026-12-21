@@ -1,0 +1,53 @@
+---
+name: revisar-ux
+description: "Revisa a experiência de uso (UX) de um app, site, tela ou protótipo que roda no navegador: três revisores independentes usam o app ao mesmo tempo (tarefas sem ajuda, design e texto, celular e acessibilidade), os achados com print viram uma lista por gravidade, quem fez as telas corrige e os revisores conferem. Use SEMPRE que a pessoa quiser saber se as telas estão boas de usar, mesmo sem dizer UX: 'revisa a UX disso', 'vê se está confuso antes de eu olhar', 'alguém vai se perder aqui?', 'testa como se fosse um usuário', 'está bom no celular?', 'só revisa, não mexe em nada', 'usability review', 'UX review', 'is this confusing?', 'review the prototype before I look'. NÃO use para revisar código, diff ou PR (code-review), para auditar um app de design system gerado pelo ds-build (ds-review), para achar a causa de um erro já conhecido, nem para criar ou redesenhar telas."
+argument-hint: "[endereço] [só revisar] [o que olhar]"
+---
+
+# Revisar UX
+
+Pedido:
+
+<pedido>
+$ARGUMENTS
+</pedido>
+
+Pacote: `${CLAUDE_PLUGIN_ROOT}`
+
+Você organiza. Quem olha as telas são os revisores do fluxo. Não revise por conta própria nem adiante suspeitas a eles: o valor está em três olhares que não combinaram.
+
+## 1. Preencher as entradas
+
+As entradas e o que cada uma quer dizer estão no cabeçalho de `${CLAUDE_PLUGIN_ROOT}/flows/revisar-ux.md`. Tire tudo o que der do pedido, da conversa e do projeto:
+
+- **endereco:** do pedido, da conversa ou do que já está no ar. Se o app está parado, ache no projeto o comando que o sobe. O executor diz como abrir.
+- **pessoas**, **tarefas**, **contrato** e **referencia:** do pedido e do que foi combinado (contrato, spec, protótipo aprovado). O que não achar fica vazio. Não invente: o fluxo tira do que o app mostra e avisa.
+- **so_revisar:** `true` quando a pessoa pede só para olhar: "só revisa", "não mexe", "me diz o que achou", "just review". Também quando o app não é dela, ou o código não está aqui. Nos outros casos, `false`: o fluxo corrige.
+- **quem_corrige:** vazio, a não ser que ela diga um agente. Vazio quer dizer que você corrige.
+- **pasta_saida:** se ela não disser, uma pasta nova onde as instruções dela mandam pôr temporários. Sem instrução, `~/.cache/gregio-cc-flows/`. Nome: `revisar-ux-<app>-<AAAAMMDD-HHMM>`. Nunca dentro do repositório.
+
+Pergunte só o que não dá para deduzir e muda o resultado. Quase sempre é uma coisa só: qual app, quando há mais de um. Junte tudo numa pergunta.
+
+Se ela pede para continuar uma revisão que parou, use a pasta de saída daquela, sem preencher de novo.
+
+## 2. Rodar
+
+Leia `${CLAUDE_PLUGIN_ROOT}/references/executar.md` inteiro e siga, com:
+
+- pacote: `${CLAUDE_PLUGIN_ROOT}`
+- fluxo: `${CLAUDE_PLUGIN_ROOT}/flows/revisar-ux.md`
+- as entradas acima
+
+Antes de abrir os revisores, diga à pessoa em até três linhas: o que vai ser revisado, se vai corrigir ou só revisar, e a pasta de saída.
+
+## 3. Entregar
+
+Quando o fluxo terminar e estiver arrumado, leia `entrega.md` e responda com:
+
+- a contagem por gravidade e os piores achados;
+- o que mudou, ou que nada foi alterado;
+- o que ninguém conseguiu avaliar;
+- o que só ela decide;
+- o caminho de `entrega.md` e de `achados.md`.
+
+Se o fluxo parou antes do fim, diga em que passo e por quê. Não apresente revisão pela metade como pronta.

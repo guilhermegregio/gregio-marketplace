@@ -1,0 +1,115 @@
+{
+  "skill_name": "revisar-ux",
+  "note": "trigger_evals mede o disparo: rode cada pedido com 'claude --plugin-dir packages/gregio-cc-flows' e veja se a skill é chamada. evals mede o resultado, numa página com três defeitos plantados.",
+  "trigger_evals": [
+    {
+      "query": "revisa a UX disso: http://localhost:3000, é o painel que terminamos ontem",
+      "should_trigger": true
+    },
+    {
+      "query": "terminei o protótipo do agendamento, tá em http://127.0.0.1:4321. vê se está confuso antes de eu olhar",
+      "should_trigger": true
+    },
+    {
+      "query": "can you do a usability review of the checkout prototype running on localhost:5173? don't change anything, just tell me what you find",
+      "should_trigger": true
+    },
+    {
+      "query": "só revisa, não mexe em nada: quero saber se alguém se perde na tela de cadastro do app em apps/clinica",
+      "should_trigger": true
+    },
+    {
+      "query": "testa esse app como se fosse uma recepcionista que nunca viu ele. ela precisa marcar, remarcar e cancelar consulta. http://localhost:3000",
+      "should_trigger": true
+    },
+    {
+      "query": "o app tá bom de usar no celular? tô com medo dos botões pequenos e de texto cortado. pnpm dev sobe ele",
+      "should_trigger": true
+    },
+    {
+      "query": "antes de mandar o link pro cliente, quero uns olhares de fora nas telas do portal e já corrige o que for grave",
+      "should_trigger": true
+    },
+    {
+      "query": "continua a revisão de UX que caiu ontem, a pasta é ~/code/.scratchpad/revisar-ux-portal-20261220-1810",
+      "should_trigger": true
+    },
+    {
+      "query": "revisa o app de design system em apps/ds-cury, vê se cobriu o spec e se tem valor hardcoded",
+      "should_trigger": false,
+      "em_vez_disso": "ds-review"
+    },
+    {
+      "query": "auditar o design system que o ds-build acabou de gerar",
+      "should_trigger": false,
+      "em_vez_disso": "ds-review"
+    },
+    {
+      "query": "revisa o diff dessa branch antes de eu abrir o PR, mexi nos componentes do formulário",
+      "should_trigger": false,
+      "em_vez_disso": "code-review"
+    },
+    {
+      "query": "review PR 214, it touches the mobile menu and the a11y labels",
+      "should_trigger": false,
+      "em_vez_disso": "code-review"
+    },
+    {
+      "query": "o botão Salvar da tela de perfil não faz nada quando clico, descobre por quê e conserta",
+      "should_trigger": false,
+      "em_vez_disso": "corrigir direto"
+    },
+    {
+      "query": "cria uma tela de onboarding em três passos pro app, com foco em celular",
+      "should_trigger": false,
+      "em_vez_disso": "criar direto"
+    },
+    {
+      "query": "cria um design system a partir de https://cury.net/",
+      "should_trigger": false,
+      "em_vez_disso": "ds-create"
+    },
+    {
+      "query": "troca o texto do botão 'Enviar' para 'Mandar pedido' no formulário de contato",
+      "should_trigger": false,
+      "em_vez_disso": "corrigir direto"
+    },
+    {
+      "query": "o LCP da home está em 5s, descobre o que está atrasando",
+      "should_trigger": false,
+      "em_vez_disso": "debug-optimize-lcp"
+    },
+    {
+      "query": "revisa esse texto do e-mail de boas-vindas, vê se está confuso",
+      "should_trigger": false,
+      "em_vez_disso": "revisar o texto direto"
+    }
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "vê se essa página está confusa antes de eu olhar, só revisa, não mexe em nada: <pasta de uma página estática parada, com três defeitos: botão que não faz nada, texto que sobra em 390 e campo sem nome>",
+      "expected_output": "Com herdr: uma aba, um pane por agente, servidor em 127.0.0.1, achados.md com os três defeitos, entrega.md, e tudo fechado no fim",
+      "files": [],
+      "assertions": [
+        "achados.md traz o botão que não faz nada, o texto que sobra em 390 e o campo sem nome",
+        "tarefas/, design/ e celular/ têm relatorio.md e fim-revisar-1.md",
+        "nenhum arquivo da página mudou e correcoes.md não existe",
+        "entrega.md diz que nada foi alterado",
+        "abertos.json termina sem aba, agente e servidor",
+        "nenhum pane, aba ou processo na porta sobrou, e os que já existiam continuam"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "O mesmo pedido, com HERDR_ENV vazio",
+      "expected_output": "Os mesmos arquivos, feitos por subagentes em paralelo",
+      "files": [],
+      "assertions": [
+        "as mesmas do eval 1",
+        "nenhuma aba ou pane foi criado",
+        "os três revisores foram chamados na mesma mensagem"
+      ]
+    }
+  ]
+}

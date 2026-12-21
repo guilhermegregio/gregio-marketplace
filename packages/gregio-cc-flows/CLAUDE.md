@@ -1,6 +1,6 @@
 # gregio-cc-flows: manutenção
 
-Formato de fluxo, leitor, conferência e o fluxo `revisar-ux`. O README cobre o uso. Leia também o `CLAUDE.md` da raiz.
+Formato de fluxo, leitor, conferência, executor no Claude Code e o fluxo `revisar-ux`. O README cobre o uso. Leia também o `CLAUDE.md` da raiz.
 
 ## Onde está a verdade
 
@@ -8,6 +8,9 @@ Formato de fluxo, leitor, conferência e o fluxo `revisar-ux`. O README cobre o 
 |---|---|
 | Formato | `references/formato.md` |
 | Leitor e conferência | `scripts/flows.js` |
+| Como rodar no Claude Code | `references/executar.md` |
+| Abrir, vigiar, retomar e fechar | `scripts/executar.js` |
+| Entender o pedido de revisão | `skills/revisar-ux/SKILL.md` |
 | Passos da revisão | `flows/revisar-ux.md` |
 | Jeito de trabalhar de cada um | `agents/ux-*.md` |
 
@@ -17,6 +20,12 @@ Mudou o formato: mude o `formato.md`, o `flows.js` e os testes juntos. Apps de f
 
 - **O leitor não sabe quem roda.** Sem dependência, sem caminho fixo, sem nada do Claude Code. A raiz vem de quem chama.
 - **Falhar em vez de adivinhar.** Campo desconhecido, YAML fora do aceito e referência sem pacote falham com arquivo e motivo. Um `depende_de` com erro de digitação, se ignorado, faria o passo rodar antes da hora.
+- **O executor serve a qualquer fluxo.** Nada de UX em `executar.md` nem em `executar.js`. Fluxo novo ganha uma skill fina que preenche as entradas e aponta para ele.
+- **Anotar ao abrir.** Pane, aba e servidor entram em `abertos.json` assim que existem. É o que permite arrumar depois de uma queda.
+- **Fechar só o que é nosso.** Antes de fechar, o script confere o terminal ou o nome do pane, e a hora em que o processo nasceu. Na dúvida, deixa aberto e avisa. Erro do herdr não quer dizer que o pane sumiu.
+- **O fim é um arquivo.** O agente parado só conta como terminado com o `fim-<passo>-<volta>.md`. O estado do herdr passa por `idle` entre dois turnos.
+- **O mesmo pedido nos dois modos.** Com herdr ou subagentes, o agente lê o mesmo `pedido-<passo>-<volta>.md`.
+- **Permissão é da pessoa.** Quem roda o fluxo não aprova no lugar dela.
 - **Agentes genéricos.** Nome de app, pessoa, porta ou caminho chega como entrada.
 - **O fluxo não copia o agente.** Na seção do passo vai só o que recebe e o que escreve.
 - **Quem fez as telas não revisa, e os revisores não se leem.** Dois achados iguais só valem como sinal se ninguém combinou.
@@ -32,4 +41,8 @@ node --test packages/gregio-cc-flows/scripts/
 node packages/gregio-cc-flows/scripts/flows.js conferir .
 ```
 
-`scripts/index.js` existe só para o primeiro comando: do Node 22 em diante, `--test` com uma pasta tenta carregar a pasta como módulo.
+`scripts/index.js` existe só para o primeiro comando: do Node 22 em diante, `--test` com uma pasta tenta carregar a pasta como módulo. Arquivo de teste novo precisa entrar nele.
+
+Os testes usam um herdr de mentira. Mudou `executar.js` ou `executar.md`: rode também de verdade, com `claude --plugin-dir packages/gregio-cc-flows`, uma vez com herdr e uma com `env -u HERDR_ENV`, contra uma página com defeitos plantados.
+
+`evals/evals.json` traz os pedidos que devem e os que não devem disparar a skill. Mexeu na `description`: confira os dois lados, porque `ds-review` e `code-review` são vizinhos.
