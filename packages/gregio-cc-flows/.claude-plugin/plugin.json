@@ -1,7 +1,7 @@
 {
   "name": "gregio-cc-flows",
-  "description": "Fluxos de trabalho com vários agentes, definidos uma vez em Markdown e lidos por quem for rodar. Traz o formato, o leitor com conferência, o executor no Claude Code (um pane do herdr por agente, ou subagentes) e a skill 'revisar-ux': três revisores independentes (tarefas, design e texto, celular e acessibilidade), achados com prova em lista única, correção e nova conferência.",
-  "version": "0.2.1",
+  "description": "Fluxos de trabalho com vários agentes, definidos uma vez em Markdown e lidos por quem for rodar. Traz o formato, o leitor com conferência, o executor no Claude Code (um pane do herdr por agente, ou subagentes) e a skill 'revisar-ux': quatro revisores independentes (tarefas, design e texto, celular e acessibilidade), achados com prova em lista única, correção e nova conferência.",
+  "version": "0.2.2",
   "author": {
     "name": "Guilherme Gregio",
     "email": "guilherme@gregio.net"

@@ -39,8 +39,8 @@ passos:
     rotulo: Preparar a revisão
     agentes: [gregio-cc-flows:ux-consolidador]
   - id: revisar
-    rotulo: Três olhares ao mesmo tempo
-    agentes: [gregio-cc-flows:ux-tarefas, gregio-cc-flows:ux-design, gregio-cc-flows:ux-celular]
+    rotulo: Quatro olhares ao mesmo tempo
+    agentes: [gregio-cc-flows:ux-tarefas, gregio-cc-flows:ux-navegacao, gregio-cc-flows:ux-design, gregio-cc-flows:ux-celular]
     depende_de: [preparar]
   - id: juntar
     rotulo: Juntar os achados
@@ -53,7 +53,7 @@ passos:
     pula_se: so_revisar
   - id: conferir
     rotulo: Conferir o que mudou
-    agentes: [gregio-cc-flows:ux-tarefas, gregio-cc-flows:ux-design, gregio-cc-flows:ux-celular]
+    agentes: [gregio-cc-flows:ux-tarefas, gregio-cc-flows:ux-navegacao, gregio-cc-flows:ux-design, gregio-cc-flows:ux-celular]
     depende_de: [corrigir]
     pula_se: so_revisar
     repete:
@@ -73,29 +73,29 @@ entrega:
 
 # Revisar UX
 
-Três revisores que não fizeram as telas usam o app sem ler um ao outro. Os achados viram uma lista só, quem fez as telas corrige, e os revisores conferem o que mudou.
+Quatro revisores que não fizeram as telas usam o app sem ler um ao outro. Os achados viram uma lista só, quem fez as telas corrige, e os revisores conferem o que mudou.
 
 Todo arquivo fica na pasta de saída:
 
 | Arquivo | Quem escreve |
 |---|---|
 | `roteiro.md` | preparar |
-| `tarefas/`, `design/`, `celular/` | cada revisor, na sua |
+| `tarefas/`, `navegacao/`, `design/`, `celular/` | cada revisor, na sua |
 | `achados.md` | juntar |
 | `correcoes.md` | corrigir |
 | `entrega.md` | entregar |
 
 ## preparar
 
-Escreva `roteiro.md` com o que vale para os três: endereço, pessoas, tarefas, contrato, referência, e como abrir o navegador nesta máquina. Diga de onde saiu cada coisa que não veio na entrada. Confira que o endereço responde. Se não responder, o fluxo termina aqui e diz por quê.
+Escreva `roteiro.md` com o que vale para os quatro: endereço, pessoas, tarefas, contrato, referência, e como abrir o navegador nesta máquina. Diga de onde saiu cada coisa que não veio na entrada. Confira que o endereço responde. Se não responder, o fluxo termina aqui e diz por quê.
 
 ## revisar
 
-Cada revisor recebe o `roteiro.md` e a sua pasta, e escreve `relatorio.md` nela. Os três rodam juntos. Nenhum recebe o caminho da pasta do outro. Quem fez as telas não entra aqui.
+Cada revisor recebe o `roteiro.md` e a sua pasta, e escreve `relatorio.md` nela. Os quatro rodam juntos. Nenhum recebe o caminho da pasta do outro. Quem fez as telas não entra aqui.
 
 ## juntar
 
-Leia os três relatórios e escreva `achados.md`: uma lista só, sem repetição, por gravidade.
+Leia os quatro relatórios e escreva `achados.md`: uma lista só, sem repetição, por gravidade.
 
 ## corrigir
 

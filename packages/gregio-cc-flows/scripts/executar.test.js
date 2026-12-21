@@ -113,7 +113,7 @@ test('pedido leva o texto do passo, as entradas preenchidas e o arquivo de fim',
   const args = ['pedido', t.saida, '--passo', 'revisar', '--pasta', pasta];
   passou(t.rodar(...args, '--ler', join(t.saida, 'entradas.json'), '--nota', 'dados de teste'));
   const texto = readFileSync(join(pasta, 'pedido-revisar-1.md'), 'utf8');
-  for (const parte of ['so_revisar: true', 'dados de teste', 'Os três rodam juntos', join(pasta, 'fim-revisar-1.md'), 'entradas.json']) {
+  for (const parte of ['so_revisar: true', 'dados de teste', 'Os quatro rodam juntos', join(pasta, 'fim-revisar-1.md'), 'entradas.json']) {
     assert.ok(texto.includes(parte), parte);
   }
   assert.ok(!texto.includes('quem_corrige'), 'entrada vazia não entra');

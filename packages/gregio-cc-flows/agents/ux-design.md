@@ -27,7 +27,7 @@ Para as palavras ruins, traga uma tabela: hoje, onde, troca. Palavra que está n
 - **Você não fez estas telas.** Se fez, pare e diga. Não leia a pasta nem o relatório dos outros revisores: quando dois acham o mesmo sem combinar, o sinal é forte.
 - **Só leitura.** Não corrija nada. Escreva só na sua pasta: scripts, prints e relatório.
 - **Um servidor só.** Use o endereço recebido. Não suba nem derrube servidor.
-- **Navegador próprio.** Rode seu script Playwright, do jeito que o roteiro diz. Não use o MCP do Playwright: ele é único por máquina e trava com três revisores. Feche o navegador no fim.
+- **Navegador próprio.** Rode seu script Playwright, do jeito que o roteiro diz. Não use o MCP do Playwright: ele é único por máquina e trava com vários revisores. Feche o navegador no fim.
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".
 - **Problema** é o que faz a pessoa errar, parar, procurar ou desconfiar. Meça com script e olhe o print antes de afirmar. Sem prova, não entra.
 - **Gosto e função nova** ficam à parte, em "Sugestões", no máximo três.

@@ -1,6 +1,6 @@
 ---
 name: revisar-ux
-description: "Revisa a experiência de uso (UX) de um app, site, tela ou protótipo que roda no navegador: três revisores independentes usam o app ao mesmo tempo (tarefas sem ajuda, design e texto, celular e acessibilidade), os achados com print viram uma lista por gravidade, quem fez as telas corrige e os revisores conferem. Use SEMPRE que a pessoa quiser saber se as telas estão boas de usar, mesmo sem dizer UX: 'revisa a UX disso', 'vê se está confuso antes de eu olhar', 'alguém vai se perder aqui?', 'testa como se fosse um usuário', 'está bom no celular?', 'só revisa, não mexe em nada', 'usability review', 'UX review', 'is this confusing?', 'review the prototype before I look'. NÃO use para revisar código, diff ou PR (code-review), para auditar um app de design system gerado pelo ds-build (ds-review), para achar a causa de um erro já conhecido, nem para criar ou redesenhar telas."
+description: "Revisa a experiência de uso (UX) de um app, site, tela ou protótipo que roda no navegador: quatro revisores independentes usam o app ao mesmo tempo (tarefas sem ajuda, navegação, design e texto, celular e acessibilidade), os achados com print viram uma lista por gravidade, quem fez as telas corrige e os revisores conferem. Use SEMPRE que a pessoa quiser saber se as telas estão boas de usar, mesmo sem dizer UX: 'revisa a UX disso', 'vê se está confuso antes de eu olhar', 'alguém vai se perder aqui?', 'testa como se fosse um usuário', 'está bom no celular?', 'só revisa, não mexe em nada', 'usability review', 'UX review', 'is this confusing?', 'review the prototype before I look'. NÃO use para revisar código, diff ou PR (code-review), para auditar um app de design system gerado pelo ds-build (ds-review), para achar a causa de um erro já conhecido, nem para criar ou redesenhar telas."
 argument-hint: "[endereço] [só revisar] [o que olhar]"
 ---
 
@@ -14,7 +14,7 @@ $ARGUMENTS
 
 Pacote: `${CLAUDE_PLUGIN_ROOT}`
 
-Você organiza. Quem olha as telas são os revisores do fluxo. Não revise por conta própria nem adiante suspeitas a eles: o valor está em três olhares que não combinaram.
+Você organiza. Quem olha as telas são os revisores do fluxo. Não revise por conta própria nem adiante suspeitas a eles: o valor está em quatro olhares que não combinaram.
 
 ## 1. Preencher as entradas
 

@@ -35,7 +35,7 @@ Termine o arquivo com:
 - **Não mexer:** o que os revisores elogiaram.
 - **Sugestões:** gosto e função nova. Ninguém corrige isso sem a pessoa pedir.
 - **Precisa da pessoa:** o que só ela decide.
-- **Ninguém avaliou:** o que ficou de fora para os três. Se um conseguiu, não entra.
+- **Ninguém avaliou:** o que ficou de fora para todos. Se um conseguiu, não entra.
 
 ## Escrever a entrega
 

@@ -14,7 +14,7 @@ este repo.
 | `gregio-cc-rules` | [packages/gregio-cc-rules/CLAUDE.md](packages/gregio-cc-rules/CLAUDE.md) | Rules por contexto (Next/Astro/n8n/SQL) instaláveis em qualquer repo — MVP da ponte de bootstrap do harness |
 | `gregio-cc-harness` | [packages/gregio-cc-harness/CLAUDE.md](packages/gregio-cc-harness/CLAUDE.md) | Doc e contratos do bootstrap do harness — implementação em `cli/kb` (`kb doctor`, `kb status`, `kb map`, `kb rules`, `kb guard`) |
 | `gregio-cc-app-maintenance` | [packages/gregio-cc-app-maintenance/CLAUDE.md](packages/gregio-cc-app-maintenance/CLAUDE.md) | Manutenção de apps Node: update de deps com validação completa + auditoria supply-chain |
-| `gregio-cc-flows` | [packages/gregio-cc-flows/CLAUDE.md](packages/gregio-cc-flows/CLAUDE.md) | Fluxos com vários agentes: formato, leitor com conferência e `revisar-ux` (três revisores, achados com prova, correção e conferência) |
+| `gregio-cc-flows` | [packages/gregio-cc-flows/CLAUDE.md](packages/gregio-cc-flows/CLAUDE.md) | Fluxos com vários agentes: formato, leitor com conferência e `revisar-ux` (quatro revisores, achados com prova, correção e conferência) |
 
 Antes de mexer num pacote, leia o CLAUDE.md dele — cada um documenta os
 contratos e as regras que não podem regredir.

@@ -183,9 +183,9 @@ test('o exemplo do formato.md é válido', () => {
 });
 
 test('revisores: regras comuns iguais, até 80 linhas e sem Edit', () => {
-  const textos = ['tarefas', 'design', 'celular', 'consolidador']
+  const textos = ['tarefas', 'navegacao', 'design', 'celular', 'consolidador']
     .map((n) => readFileSync(join(PACOTE, `agents/ux-${n}.md`), 'utf8'));
-  const comuns = textos.slice(0, 3).map((t) => t.slice(t.indexOf('## Regras comuns')));
+  const comuns = textos.slice(0, 4).map((t) => t.slice(t.indexOf('## Regras comuns')));
   assert.ok(comuns[0].length > 500);
   assert.equal(new Set(comuns).size, 1);
   for (const texto of textos) {

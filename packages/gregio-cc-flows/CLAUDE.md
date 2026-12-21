@@ -29,10 +29,10 @@ Mudou o formato: mude o `formato.md`, o `flows.js` e os testes juntos. Apps de f
 - **Agentes genéricos.** Nome de app, pessoa, porta ou caminho chega como entrada.
 - **O fluxo não copia o agente.** Na seção do passo vai só o que recebe e o que escreve.
 - **Quem fez as telas não revisa, e os revisores não se leem.** Dois achados iguais só valem como sinal se ninguém combinou.
-- **Navegador próprio por revisor.** O MCP do Playwright é único por máquina e trava com três.
+- **Navegador próprio por revisor.** O MCP do Playwright é único por máquina e trava com vários.
 - **Revisor sem `Edit`.** Ele tem `Write` e `Bash` para scripts, prints e relatório. O limite de só escrever na própria pasta é instrução, não trava técnica.
 
-As seções a partir de "Regras comuns" são iguais nos três revisores. Cada agente precisa funcionar sozinho, então o texto se repete, e um teste garante que não muda em um só.
+As seções a partir de "Regras comuns" são iguais nos quatro revisores. Cada agente precisa funcionar sozinho, então o texto se repete, e um teste garante que não muda em um só.
 
 ## Testes
 

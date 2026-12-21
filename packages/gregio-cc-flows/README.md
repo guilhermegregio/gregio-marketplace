@@ -6,11 +6,12 @@ Fluxos de trabalho com vários agentes. Cada fluxo é um arquivo Markdown: o cab
 
 ### `revisar-ux`
 
-Três revisores que não fizeram as telas usam um app ou protótipo que já está no ar, ao mesmo tempo e sem ler um ao outro:
+Quatro revisores que não fizeram as telas usam um app ou protótipo que já está no ar, ao mesmo tempo e sem ler um ao outro:
 
 | Agente | Olha |
 |---|---|
 | `ux-tarefas` | Se as pessoas conseguem fazer o que precisam, sem ajuda |
+| `ux-navegacao` | Voltar, caminho no topo, menu, becos sem saída e links diretos |
 | `ux-design` | Hierarquia, consistência, texto e estados |
 | `ux-celular` | Celular, teclado, leitor de tela, contraste e robustez |
 
