@@ -109,13 +109,17 @@ O subagente avisa sozinho quando termina. Se voltou sem o arquivo `fim-`, leia a
 
 ## 7. Arrumar
 
-Rode sempre: no fim, quando o fluxo para antes, quando algo falha e quando a pessoa cancela.
+Rode sempre, e antes de responder à pessoa: no fim, quando o fluxo para antes, quando algo falha e quando ela cancela. Só siga para a entrega com `ARRUMADO` na tela.
+
+Não guarde agente parado para um passo que vem depois. O passo seguinte abre os seus, e o que o anterior viu está nos arquivos.
 
 ```bash
 node "$PACOTE/scripts/executar.js" arrumar "$SAIDA"
 ```
 
 Ele fecha os agentes, os panes, a aba e o servidor anotados em `$SAIDA/abertos.json`, e só eles. A anotação é feita na hora de abrir, então funciona também depois de uma queda, em outra sessão. O que já não é do fluxo ele deixa aberto e avisa. Repasse o aviso à pessoa. Não feche por conta própria.
+
+Se `comecar` avisar `SOBROU`, uma execução anterior ficou com algo aberto. Veja se ela ainda está rodando. Se não está, arrume. Para procurar a qualquer hora: `executar.js sobras "<pasta com as saídas>"`.
 
 Se há um Monitor armado, pare com TaskStop. A pasta de saída fica.
 

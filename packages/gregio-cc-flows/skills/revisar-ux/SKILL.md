@@ -42,8 +42,9 @@ Antes de abrir os revisores, diga à pessoa em até três linhas: o que vai ser 
 
 ## 3. Entregar
 
-Quando o fluxo terminar e estiver arrumado, leia `entrega.md` e responda com:
+Rode `arrumar` antes de responder. Sem `ARRUMADO` na tela, a revisão não acabou: agente parado no herdr atrapalha quem trabalha ali. Depois leia `entrega.md` e responda com:
 
+- que nada do fluxo ficou aberto, ou o que ficou e por quê;
 - a contagem por gravidade e os piores achados;
 - o que mudou, ou que nada foi alterado;
 - o que ninguém conseguiu avaliar;

@@ -197,6 +197,24 @@ test('arrumar fecha o que abriu e deixa o que é dos outros', () => {
   assert.ok(!t.herdr().panes.some((p) => p.pane_id === um.pane));
 });
 
+test('execução esquecida é avisada na seguinte, e some depois de arrumada', () => {
+  const t = montar();
+  t.comecar();
+  passou(t.rodar(...t.pedir('tarefas')));
+  const nome = t.abertos().agentes[0].nome;
+  const pasta = join(t.saida, '..');
+  const outra = join(pasta, 'outra');
+  mkdirSync(join(pasta, 'estragada'));
+  writeFileSync(join(pasta, 'estragada', 'abertos.json'), '{');
+  const r = t.rodar('comecar', outra, FLUXO, join(t.saida, 'entradas.json'));
+  passou(r);
+  assert.match(r.stderr, /^SOBROU .*saida: /);
+  assert.ok(r.stderr.includes(nome));
+  assert.equal(t.rodar('sobras', pasta).status, 1);
+  passou(t.rodar('arrumar', t.saida));
+  assert.match(t.rodar('sobras', pasta).stdout, /SEM SOBRAS/);
+});
+
 test('arrumar sem resposta do herdr guarda a anotação e fecha na vez seguinte', () => {
   const t = montar();
   t.comecar();

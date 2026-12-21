@@ -20,7 +20,8 @@ const USO = `uso:
   executar.js agente <saida> <pacote:agente> --passo id --pasta pasta [--volta n] [--cwd pasta]
   executar.js vigiar <saida>
   executar.js fechar <saida> <nome>...
-  executar.js arrumar <saida>`;
+  executar.js arrumar <saida>
+  executar.js sobras <pasta com as saídas>`;
 
 const ms = (nome, padrao) => Number(process.env[nome] ?? padrao);
 const comHerdr = () => process.env.HERDR_ENV === '1';
@@ -97,7 +98,24 @@ function comecar(saida, arquivoDoFluxo, arquivoDeEntradas) {
     if (existsSync(join(pacote, pasta))) cpSync(join(pacote, pasta), join(saida, 'definicao', name, pasta), { recursive: true });
   }
   gravar(join(saida, 'execucao.json'), { fluxo, entradas, pacote: name });
+  avisarSobras(dirname(saida), saida);
   return situacao(saida);
+}
+
+/** Execuções vizinhas que não foram arrumadas. Só avisa: uma delas pode estar rodando agora. */
+function avisarSobras(pasta, menos) {
+  const sobras = readdirSync(pasta, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && join(pasta, d.name) !== menos && existsSync(arquivoDeAbertos(join(pasta, d.name))))
+    .map((d) => join(pasta, d.name))
+    .filter((saida) => {
+      // Arquivo estragado de uma execução velha não pode impedir a nova.
+      try { return Object.values(lerAbertos(saida)).some((lista) => lista.length); } catch { return false; }
+    });
+  for (const saida of sobras) {
+    const { agentes, servidores } = lerAbertos(saida);
+    console.error(`SOBROU ${saida}: ${[...agentes, ...servidores].map((i) => i.nome).join(', ') || 'uma aba'}. Se ela não está rodando: arrumar "${saida}"`);
+  }
+  return sobras.length ? 1 : 0;
 }
 
 function situacao(saida) {
@@ -490,6 +508,11 @@ async function principal(argumentos) {
   if (!pasta) throw new Error(USO);
   const saida = resolve(pasta);
   if (comando === 'comecar' && resto.length === 2) return comecar(saida, ...resto);
+  if (comando === 'sobras' && !resto.length) {
+    const codigo = avisarSobras(saida);
+    if (!codigo) console.log('SEM SOBRAS');
+    return codigo;
+  }
   if (!existsSync(join(saida, 'execucao.json'))) throw new Error(`${saida}: não tem execução. Rode "comecar" antes`);
   if (comando === 'situacao') return situacao(saida);
   if (comando === 'servidor' && resto.length === 2) return servidor(saida, ...resto, opcoes);

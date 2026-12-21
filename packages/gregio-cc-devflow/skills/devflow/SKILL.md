@@ -105,6 +105,18 @@ Regras: prompt autocontido (o agente não abre o _plan.md); sentinela `RESULTADO
 obrigatória; **nunca esperar `--status done`** (vira `idle` quando alguém foca o
 pane); o orquestrador reverifica o diff na coleta (o humano pode ter instruído o
 agente diretamente) e faz o merge — SEMPRE serial, agente de task nunca mergeia.
+**Fechar faz parte da task.** Depois do merge, e antes de dizer que terminou:
+
+```bash
+git -C <worktree> status --short; git log --oneline main..<branch>   # os dois vazios
+wtree --rm <branch>            # tira worktree, branch e workspace do herdr
+herdr agent list               # nenhum agente seu parado
+```
+
+Vale também para agente de revisão, pane e servidor que você abriu: acabou o passo, feche.
+Não guarde agente parado "para depois"; um novo lê os arquivos do anterior. Feche só o que
+você abriu: os outros são do usuário. Branch com trabalho fora da main fica, e você avisa.
+
 Protocolo completo e tabela de falhas: `vault-pessoal/10-projects/agentic-os/dispatch-distribuido.md`.
 
 ## Tasks atômicas + paralelismo
