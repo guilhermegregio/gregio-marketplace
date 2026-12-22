@@ -16,6 +16,7 @@ const USO = `uso:
   executar.js comecar <saida> <fluxo.md> <entradas.json>
   executar.js situacao <saida>
   executar.js servidor <saida> <http://127.0.0.1:porta/> <comando> [--cwd pasta]
+  executar.js reiniciar <saida> <http://127.0.0.1:porta/>
   executar.js pedido <saida> --passo id --pasta pasta [--volta n] [--ler arquivo]... [--nota texto]
   executar.js agente <saida> <pacote:agente> --passo id --pasta pasta [--volta n] [--cwd pasta]
   executar.js vigiar <saida>
@@ -471,14 +472,14 @@ async function servidor(saida, url, comando, { cwd = process.cwd() }) {
   }
   let item;
   if (comHerdr()) {
-    item = abrirAnotado(saida, 'servidores', { nome, url, processos: [] }, cwd);
+    item = abrirAnotado(saida, 'servidores', { nome, url, comando, cwd, processos: [] }, cwd);
     herdr('pane', 'run', item.pane, comando);
   } else {
     const registro = openSync(join(saida, `${nome}.log`), 'a');
     const filho = spawn('sh', ['-c', comando], { cwd, detached: true, stdio: ['ignore', registro, registro] });
     await new Promise((ok, falhou) => filho.once('spawn', ok).once('error', falhou));
     filho.unref();
-    item = { nome, url, grupo: filho.pid, processos: [{ pid: filho.pid, nasceu: nascimento(filho.pid) }] };
+    item = { nome, url, comando, cwd, grupo: filho.pid, processos: [{ pid: filho.pid, nasceu: nascimento(filho.pid) }] };
     mudarAbertos(saida, (a) => a.servidores.push(item));
   }
 
@@ -507,6 +508,16 @@ async function servidor(saida, url, comando, { cwd = process.cwd() }) {
   }
   console.log(`NO AR ${url} ${anotado.pane ? `pane ${anotado.pane}` : `processo ${anotado.grupo}`}`);
   return 0;
+}
+
+/** Fecha e sobe de novo um servidor que o fluxo abriu, com o mesmo comando. Serve para dado velho em cache. */
+async function reiniciar(saida, url) {
+  const item = lerAbertos(saida).servidores.find((s) => s.url === url);
+  if (!item?.comando) throw new Error(`${url} não foi aberto por este fluxo: não reinicio. Peça à pessoa`);
+  const aviso = await fecharServidor(item);
+  if (aviso) throw new Error(aviso);
+  tirar(saida, 'servidores', item.nome);
+  return servidor(saida, url, item.comando, { cwd: item.cwd });
 }
 
 async function fecharServidor(item) {
@@ -590,6 +601,7 @@ async function principal(argumentos) {
   if (!existsSync(join(saida, 'execucao.json'))) throw new Error(`${saida}: não tem execução. Rode "comecar" antes`);
   if (comando === 'situacao') return situacao(saida);
   if (comando === 'servidor' && resto.length === 2) return servidor(saida, ...resto, opcoes);
+  if (comando === 'reiniciar' && resto.length === 1) return reiniciar(saida, resto[0]);
   if (comando === 'pedido') return pedido(saida, opcoes);
   if (comando === 'agente' && resto.length === 1) return agente(saida, resto[0], opcoes);
   if (comando === 'vigiar') return vigiar(saida);

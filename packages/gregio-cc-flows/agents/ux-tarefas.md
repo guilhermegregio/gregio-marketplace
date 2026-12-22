@@ -26,7 +26,7 @@ Traga no relatório uma tabela: tarefa, pessoa, tamanho, conseguiu, toques, volt
 ## Regras comuns
 
 - **Você não fez estas telas.** Se fez, pare e diga. Não leia a pasta nem o relatório dos outros revisores: quando dois acham o mesmo sem combinar, o sinal é forte.
-- **Só leitura.** Não corrija nada. Escreva só na sua pasta: scripts, prints e relatório.
+- **Só leitura.** Não corrija nada. Escreva só na sua pasta: scripts, prints e relatório. Busca em arquivos também: só na sua pasta e no que o pedido manda ler, nunca na pasta de saída inteira.
 - **Um servidor só.** Use o endereço recebido. Não suba nem derrube servidor.
 - **Navegador próprio.** Rode seu script Playwright, do jeito que o roteiro diz. Não use o MCP do Playwright: ele é único por máquina e trava com vários revisores. Feche o navegador no fim.
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".

@@ -88,11 +88,11 @@ Todo arquivo fica na pasta de saída:
 
 ## preparar
 
-Escreva `roteiro.md` com o que vale para os quatro: endereço, pessoas, tarefas, contrato, referência, e como abrir o navegador nesta máquina. Diga de onde saiu cada coisa que não veio na entrada. Escreva também `telas.json`, a lista de telas e de onde se chega em cada uma, para ninguém mapear o app do zero. Confira que o endereço responde. Se não responder, o fluxo termina aqui e diz por quê.
+Escreva `roteiro.md` com o que vale para os quatro: endereço, pessoas, tarefas, contrato, referência, e como abrir o navegador nesta máquina. Diga de onde saiu cada coisa que não veio na entrada. Escreva também `telas.json`, a lista de telas e de onde se chega em cada uma, para ninguém mapear o app do zero. Se o app tem uma página ou um arquivo de cenários, a lista parte dele, e os links só completam. Confira que o endereço responde. Se não responder, o fluxo termina aqui e diz por quê.
 
 ## revisar
 
-Cada revisor recebe o `roteiro.md`, o `telas.json` e a sua pasta, e escreve `relatorio.md` nela. Os quatro rodam juntos, cada um por cerca de 25 minutos. Nenhum recebe o caminho da pasta do outro. Quem fez as telas não entra aqui.
+Cada revisor recebe o `roteiro.md`, o `telas.json` e a sua pasta, e escreve `relatorio.md` nela. Os quatro rodam juntos, cada um por cerca de 25 minutos. A pasta de trabalho de cada um é a sua, para uma busca não trazer o que o outro escreveu, e nenhum recebe o caminho da pasta do outro. Quem fez as telas não entra aqui.
 
 ## juntar
 
@@ -100,7 +100,7 @@ Leia os quatro relatórios e escreva `achados.md`: uma lista só, sem repetiçã
 
 ## corrigir
 
-O editor abre com a pasta de trabalho em `projeto`, e a pasta dele é `editor/`. Ele recebe `roteiro.md`, `achados.md` e as decisões já tomadas, e corrige na ordem do `achados.md`, da trava ao detalhe, sem tocar no que está em "Não mexer". Usa o servidor do roteiro, sem subir outro, e refaz o passo de cada item para ver que mudou.
+O editor abre com a pasta de trabalho em `projeto`, e a pasta dele é `editor/`. Ele recebe `roteiro.md`, `achados.md` e as decisões já tomadas, e corrige na ordem do `achados.md`, da trava ao detalhe, sem tocar no que está em "Não mexer". Usa o servidor do roteiro, sem subir outro nem reiniciar, e refaz o passo de cada item para ver que mudou.
 
 Em `correcoes.md`, na pasta de saída, diga a pasta e a branch do código, por número o que mudou e em que tela, e o que não fez e por quê. Na segunda volta, o mesmo editor recebe as conferências, corrige só o que elas dizem que sobrou ou quebrou, e acrescenta ao arquivo.
 
@@ -108,7 +108,9 @@ Em `correcoes.md`, na pasta de saída, diga a pasta e a branch do código, por n
 
 Rodam só os revisores com algum item mudado nesta volta: a origem de cada item está no `achados.md`, como (tarefas 1, design 3), e os números mudados no `correcoes.md`. Na dúvida, o revisor roda. Na segunda volta, rodam só os que terminaram a primeira com `SOBROU: sim` ou que têm item mudado de novo.
 
-Cada um recebe `achados.md` e `correcoes.md`, e refaz só os passos do que mudou na sua área. Escreve `conferencia-1.md` ou `conferencia-2.md` na sua pasta e termina com `SOBROU: sim` ou `SOBROU: não`.
+Se o editor avisou que o servidor mostra dado velho, quem coordena o reinicia antes, se foi o fluxo que abriu.
+
+Cada um trabalha na sua pasta, recebe `achados.md` e `correcoes.md`, e refaz só os passos do que mudou na sua área. Escreve `conferencia-1.md` ou `conferencia-2.md` na sua pasta e termina com `SOBROU: sim` ou `SOBROU: não`.
 
 Quem decide se há outra volta são as conferências, não o editor. O passo roda no máximo duas vezes. O que ainda sobrar vai para a entrega, sem terceira volta.
 

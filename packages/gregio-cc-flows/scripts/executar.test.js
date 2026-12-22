@@ -347,6 +347,24 @@ test('servidor sem herdr abre só em 127.0.0.1 e fecha no fim', async () => {
   assert.equal(await noAr(url), false);
 });
 
+test('reiniciar troca só o servidor que o fluxo abriu', async () => {
+  const t = montar();
+  t.env.HERDR_ENV = '0';
+  t.comecar();
+  const porta = await portaLivre();
+  const url = `http://127.0.0.1:${porta}/`;
+  assert.match(t.rodar('reiniciar', t.saida, url).stderr, /não foi aberto por este fluxo/);
+  passou(t.rodar('servidor', t.saida, url, comandoDoServidor(porta, '127.0.0.1')));
+  const [antes] = t.abertos().servidores;
+  passou(t.rodar('reiniciar', t.saida, url));
+  assert.equal(await noAr(url), true);
+  const depois = t.abertos().servidores;
+  assert.equal(depois.length, 1);
+  assert.notEqual(depois[0].grupo, antes.grupo);
+  passou(t.rodar('arrumar', t.saida));
+  assert.equal(await noAr(url), false);
+});
+
 test('servidor aberto para a rede é fechado na hora', async () => {
   const t = montar();
   t.env.HERDR_ENV = '0';

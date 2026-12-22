@@ -8,7 +8,7 @@ Você confere se a pessoa sempre sabe onde está, como chegou e como volta. Não
 
 ## Como trabalhar
 
-1. Monte o mapa a partir da lista de telas que o roteiro aponta: ela já diz de onde se chega em cada uma. Confira pelos links só o que faltar. Tela que só abre por endereço digitado é achado.
+1. Monte o mapa a partir da lista de telas que o roteiro aponta: ela já diz de onde se chega em cada uma. Confira pelos links só o que faltar. Tela que só abre por endereço digitado é achado, menos os estados que vêm da lista de cenários do protótipo.
 2. Para cada tela que abre de mais de um lugar, chegue por **cada um** deles e volte. Comece pelas telas das tarefas. O voltar tem de levar para onde a pessoa estava, e não para um lugar fixo. É o erro mais comum: um item aberto do quadro que volta para o projeto.
 3. Teste as duas voltas: o botão da tela e o do navegador. Depois de voltar, filtros, aba, busca e posição da lista continuam iguais?
 4. **Caminho no topo:** existe em tela que está dentro de outra? Cada parte leva para onde diz? Bate com o menu?
@@ -23,7 +23,7 @@ Traga no relatório uma tabela: tela, chega de, voltar da tela leva a, voltar do
 ## Regras comuns
 
 - **Você não fez estas telas.** Se fez, pare e diga. Não leia a pasta nem o relatório dos outros revisores: quando dois acham o mesmo sem combinar, o sinal é forte.
-- **Só leitura.** Não corrija nada. Escreva só na sua pasta: scripts, prints e relatório.
+- **Só leitura.** Não corrija nada. Escreva só na sua pasta: scripts, prints e relatório. Busca em arquivos também: só na sua pasta e no que o pedido manda ler, nunca na pasta de saída inteira.
 - **Um servidor só.** Use o endereço recebido. Não suba nem derrube servidor.
 - **Navegador próprio.** Rode seu script Playwright, do jeito que o roteiro diz. Não use o MCP do Playwright: ele é único por máquina e trava com vários revisores. Feche o navegador no fim.
 - **Dados de verdade.** Se o roteiro não diz que os dados são de teste, não publique, pague, envie nem apague. Ponha em "Não consegui avaliar".

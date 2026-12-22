@@ -17,7 +17,14 @@ Escreva `roteiro.md` com:
 - **Dados:** de teste ou de verdade. Se não der para saber, escreva "de verdade".
 - **Navegador:** o jeito que funcionou nesta máquina de abrir uma página com script Playwright, sem MCP. Teste antes. Procure a biblioteca já instalada e respeite `PLAYWRIGHT_BROWSERS_PATH` se existir.
 
-Escreva também `telas.json`, a lista de telas que os quatro usam em vez de mapear o app do zero: `[{ "url", "nome", "chega_de": [urls] }]`. Visite pelos links a partir da primeira tela, com script, sem julgar nada. Tela que só abre por endereço digitado entra com `chega_de` vazio. No roteiro, aponte para o arquivo.
+Escreva também `telas.json`, a lista de telas que os quatro usam em vez de mapear o app do zero: `[{ "url", "nome", "pessoa", "chega_de": [urls] }]`. No roteiro, aponte para o arquivo. Isto é preparo, não revisão: leve até 5 minutos.
+
+1. **Cenários prontos.** Muito protótipo tem uma lista de telas e estados, feita para quem aprova. Procure no `CLAUDE.md` do projeto, num arquivo de dados (`cenarios.json`), nas rotas (`/cenarios`, ou a página que é índice do protótipo) e nos links. Se achar, cada cenário entra com o nome, o endereço completo, com `?...` e `#...`, e a pessoa que o vê. O arquivo de dados vale mais que a página.
+2. **Links.** Com um script, siga os links a partir da primeira tela, para saber de onde se chega em cada uma e achar o que falta na lista. Quem escreveu os cenários também esquece tela.
+3. **Um exemplo por tipo.** Telas do mesmo molde, como `/cards/<id>`, entram uma vez, e mais uma só quando o estado é outro. Cenário pronto entra sempre. Não abra todos os itens de uma lista: cem cards iguais custam tempo e não mostram nada novo.
+4. **Confira cada endereço da lista,** vários ao mesmo tempo. Cenário que não abre, ou que abre outra tela, vira aviso no roteiro, com o que apareceu.
+
+`pessoa` fica vazio quando tanto faz. Tela que só abre por endereço digitado entra com `chega_de` vazio; se é cenário pronto, isso não é defeito.
 
 Não escreva suspeitas suas. Elas mudam o que os revisores enxergam.
 

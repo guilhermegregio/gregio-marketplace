@@ -39,6 +39,11 @@ spec (vault) → protótipo (ds-agent) → ⛔ GATE layout
 comportamento escrito DEPOIS do código descreve o que foi feito, não o que era para ser
 feito — deixa de ser contrato.
 
+**O gate de layout abre por `/cenarios`.** A página lista cada tela e cada estado do
+protótipo (vazio, erro, sem acesso, por pessoa), e é por ela que o usuário aprova e que a
+revisão de UX começa. Estado fora da lista chega ao gate sem ninguém ter visto. O formato
+está na rule `astro-ds` (`kb rules <repo>` instala).
+
 **O freeze é o que dá dente ao contrato.** Com os behaviors congelados, um cenário
 falhando significa **o código está errado** — a saída fácil (editar o cenário) fica
 bloqueada pelo hook `kb guard`. Se o comportamento realmente precisa mudar, isso é
@@ -65,7 +70,7 @@ indexado pelo grafo como qualquer `.md`.
 | Estágio | Ação | Repo | Vault |
 |---|---|---|---|
 | **DRAFT** | `kb capture` / `kb dev start` (semente) | — | `_plan.md` (draft) |
-| **PROTÓTIPO** ⛔ | telas navegáveis; iterar por screenshot até o usuário aprovar | protótipo (ds-agent) | — |
+| **PROTÓTIPO** ⛔ | telas navegáveis; iterar por screenshot até o usuário aprovar; **`/cenarios` em dia antes do gate** | protótipo (ds-agent) | — |
 | **BEHAVIORS** ⛔🧊 | `kb new --type contract` + cenários Gherkin; usuário aprova; `kb dev freeze` | — | `<vault>/10-projects/<projeto>/behaviors/*.feature.md` + `contracts:` no plano |
 | **SINCRONIZAR** | `kb graph build --group <g>` + grafo local do repo | `graphify-out/` (só código) | — |
 | **PLANEJAR** | consultar grafo (MCP), escrever `_plan.md` + `tasks/*` com **gates** e `scope` | (lê) | plano + tasks |

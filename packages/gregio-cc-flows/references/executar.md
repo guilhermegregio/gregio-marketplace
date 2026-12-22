@@ -34,6 +34,14 @@ node "$PACOTE/scripts/executar.js" servidor "$SAIDA" "http://127.0.0.1:<porta>/"
 
 Use uma porta livre e diga `127.0.0.1` no comando do app (`--host 127.0.0.1`, `-H 127.0.0.1`). Muitos servidores abrem para a rede toda se ninguém diz, e o script fecha e avisa quando isso acontece. Com herdr, o servidor ganha um pane. Sem herdr, roda solto, com o log em `$SAIDA`.
 
+Servidor de desenvolvimento pode guardar dado velho depois de uma correção. Se um agente avisa disso, reinicie antes do próximo passo, com o mesmo comando de antes:
+
+```bash
+node "$PACOTE/scripts/executar.js" reiniciar "$SAIDA" "http://127.0.0.1:<porta>/"
+```
+
+Ele só reinicia o que o fluxo abriu. Se o servidor é da pessoa, peça a ela.
+
 ## 3. Seguir os passos
 
 Repita até acabar: pegue os passos que ainda não terminaram e cujos `depende_de` já terminaram. Todos esses podem rodar juntos.
