@@ -27,11 +27,11 @@ entradas:
     obrigatoria: false
     padrao: ""
   - nome: projeto
-    descricao: Pasta do código do app, onde o editor corrige. Quem chama já entrega a pasta certa, numa worktree quando for preciso. Vazio, só com so_revisar
+    descricao: Pasta do código do app, onde o editor corrige. Quem chama já entrega a pasta certa, numa worktree quando for preciso. Com so_revisar, serve só para o relatório dizer onde corrigir, e pode ficar vazio
     obrigatoria: false
     padrao: ""
   - nome: so_revisar
-    descricao: Revisar sem corrigir nada
+    descricao: Só relatório. Os achados viram uma lista para quem já trabalha no app corrigir, e o fluxo acaba ali
     obrigatoria: false
     padrao: false
 passos:
@@ -65,8 +65,10 @@ passos:
     rotulo: Entregar
     agentes: [gregio-cc-flows:ux-consolidador]
     depende_de: [juntar, conferir]
+    pula_se: so_revisar
 entrega:
-  - As telas corrigidas, menos quando for só revisar
+  - Só relatório, o achados.md, pronto para quem vai corrigir. No completo, também o que vem abaixo
+  - As telas corrigidas
   - O que mudou
   - O que sobrou, por gravidade
   - O que ninguém conseguiu avaliar
@@ -75,6 +77,8 @@ entrega:
 # Revisar UX
 
 Quatro revisores que não fizeram as telas usam o app sem ler um ao outro. Os achados viram uma lista só, um editor que não fez as telas nem revisou corrige no código, e os revisores conferem o que mudou.
+
+Com `so_revisar`, o fluxo para em `juntar`: não abre editor nem altera nada, e o `achados.md` é a entrega. É para quando já há um agente trabalhando no app, que conhece o código e corrige a partir do relatório.
 
 Todo arquivo fica na pasta de saída:
 
@@ -96,7 +100,7 @@ Cada revisor recebe o `roteiro.md`, o `telas.json` e a sua pasta, e escreve `rel
 
 ## juntar
 
-Leia os quatro relatórios e escreva `achados.md`: uma lista só, sem repetição, por gravidade.
+Leia os quatro relatórios e escreva `achados.md`: uma lista só, sem repetição, por gravidade. No topo, diga o que foi revisado e como usar o arquivo: quem corrige pode ser um agente que não viu a revisão. Se recebeu `revisado.md`, o que foi revisado sai dele.
 
 ## corrigir
 
@@ -116,4 +120,4 @@ Quem decide se há outra volta são as conferências, não o editor. O passo rod
 
 ## entregar
 
-Escreva `entrega.md`, curto, para a pessoa: o que mudou, o que sobrou e o que ninguém conseguiu avaliar, com o endereço para ver e onde o código mudou: a pasta e a branch. Se foi só revisão, diga que nada foi alterado e traga os achados por gravidade.
+Escreva `entrega.md`, curto, para a pessoa: o que mudou, o que sobrou e o que ninguém conseguiu avaliar, com o endereço para ver e onde o código mudou: a pasta e a branch.

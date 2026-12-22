@@ -32,6 +32,14 @@ Se o app está parado:
 node "$PACOTE/scripts/executar.js" servidor "$SAIDA" "http://127.0.0.1:<porta>/" "<comando>" --cwd "<projeto>"
 ```
 
+**App que alguém está editando agora.** A tela mudaria enquanto os agentes olham. Faça uma cópia parada, com o que ainda não foi para commit, e suba o servidor dela numa porta livre:
+
+```bash
+node "$PACOTE/scripts/executar.js" copia "$SAIDA" "<pasta do app>"
+```
+
+Ele responde `COPIA <pasta>`, que é o `--cwd` do servidor, e `REVISADO <arquivo>`, com o commit e o que estava sem commit: passe esse arquivo em `--ler`. O repositório de quem trabalha não é tocado. O `arrumar` apaga a cópia. Fora de git não há cópia: use o app no ar e avise a pessoa. Se o app não sobe da cópia, diga por quê e pergunte se vale revisar o app no ar.
+
 Use uma porta livre e diga `127.0.0.1` no comando do app (`--host 127.0.0.1`, `-H 127.0.0.1`). Muitos servidores abrem para a rede toda se ninguém diz, e o script fecha e avisa quando isso acontece. Com herdr, o servidor ganha um pane. Sem herdr, roda solto, com o log em `$SAIDA`.
 
 Servidor de desenvolvimento pode guardar dado velho depois de uma correção. Se um agente avisa disso, reinicie antes do próximo passo, com o mesmo comando de antes:
@@ -136,7 +144,7 @@ Não guarde agente parado para um passo que vem depois. O passo seguinte abre os
 node "$PACOTE/scripts/executar.js" arrumar "$SAIDA"
 ```
 
-Ele fecha os agentes, os panes, a aba e o servidor anotados em `$SAIDA/abertos.json`, e só eles. A anotação é feita na hora de abrir, então funciona também depois de uma queda, em outra sessão. O que já não é do fluxo ele deixa aberto e avisa. Repasse o aviso à pessoa. Não feche por conta própria.
+Ele fecha os agentes, os panes, a aba e o servidor anotados em `$SAIDA/abertos.json`, e só eles, e apaga a cópia do app, se houver. A anotação é feita na hora de abrir, então funciona também depois de uma queda, em outra sessão. O que já não é do fluxo ele deixa aberto e avisa. Repasse o aviso à pessoa. Não feche por conta própria.
 
 Se `comecar` avisar `SOBROU`, uma execução anterior ficou com algo aberto. Veja se ela ainda está rodando. Se não está, arrume. Para procurar a qualquer hora: `executar.js sobras "<pasta com as saídas>"`.
 

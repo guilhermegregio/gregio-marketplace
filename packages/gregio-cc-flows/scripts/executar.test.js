@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -85,7 +85,7 @@ test('comecar preenche os padrões, copia a definição e não recomeça', () =>
   const s = JSON.parse(r.stdout);
   assert.equal(s.entradas.projeto, '');
   assert.equal(s.entradas.pasta_saida, t.saida);
-  assert.deepEqual(s.passos.filter((p) => p.pulado).map((p) => p.id), ['corrigir', 'conferir']);
+  assert.deepEqual(s.passos.filter((p) => p.pulado).map((p) => p.id), ['corrigir', 'conferir', 'entregar']);
   assert.ok(existsSync(join(t.saida, 'definicao/gregio-cc-flows/agents/ux-tarefas.md')));
 
   writeFileSync(join(t.saida, 'entradas.json'), '{}');
@@ -333,6 +333,49 @@ async function portaLivre() {
 }
 const comandoDoServidor = (porta, host) => `"${process.execPath}" -e "require('http').createServer((q,r)=>r.end('oi')).listen(${porta},'${host}')"`;
 const noAr = (url) => fetch(url).then(() => true, () => false);
+
+test('copia traz o que não foi para commit, não toca no repositório e some no arrumar', () => {
+  const t = montar();
+  t.comecar();
+  const app = mkdtempSync(join(tmpdir(), 'app-'));
+  pastas.push(app);
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: app, encoding: 'utf8' });
+  const por = (nome, texto) => { mkdirSync(dirname(join(app, nome)), { recursive: true }); writeFileSync(join(app, nome), texto); };
+  git('init', '-q');
+  por('.gitignore', 'node_modules\n.env\ndist\n');
+  por('web/tela.html', 'antiga');
+  por('web/velha.html', 'x');
+  git('add', '-A');
+  git('commit', '-qm', 'primeiro');
+  por('web/tela.html', 'pela metade');
+  por('web/nova.html', 'nova');
+  rmSync(join(app, 'web/velha.html'));
+  por('.env', 'NOME=1');
+  por('dist/lixo', 'x');
+  por('web/node_modules/dep/index.js', 'dep');
+  por('web/node_modules/.vite/cache', 'x');
+  const antes = [git('status', '--porcelain'), git('count-objects'), readFileSync(join(app, '.git/index')).toString('hex')];
+
+  const r = t.rodar('copia', t.saida, join(app, 'web'));
+  passou(r);
+  const web = /^COPIA (.+)$/m.exec(r.stdout)[1];
+  assert.equal(readFileSync(join(web, 'tela.html'), 'utf8'), 'pela metade');
+  assert.ok(existsSync(join(web, 'nova.html')));
+  assert.ok(!existsSync(join(web, 'velha.html')));
+  assert.ok(existsSync(join(web, 'node_modules/dep/index.js')));
+  assert.ok(!existsSync(join(web, 'node_modules/.vite')));
+  assert.ok(lstatSync(join(web, '../.env')).isSymbolicLink());
+  assert.ok(!existsSync(join(web, '../dist')));
+  assert.match(readFileSync(join(t.saida, 'revisado.md'), 'utf8'), /primeiro[\s\S]*nova\.html/);
+  assert.deepEqual([git('status', '--porcelain'), git('count-objects'), readFileSync(join(app, '.git/index')).toString('hex')], antes);
+  assert.match(t.rodar('copia', t.saida, app).stderr, /já existe/);
+
+  passou(t.rodar('arrumar', t.saida));
+  assert.ok(!existsSync(join(t.saida, 'copia')));
+  assert.equal(readFileSync(join(app, 'web/node_modules/dep/index.js'), 'utf8'), 'dep');
+  assert.ok(existsSync(join(app, 'web/node_modules/.vite/cache')));
+  assert.ok(existsSync(join(app, '.env')));
+});
 
 test('servidor sem herdr abre só em 127.0.0.1 e fecha no fim', async () => {
   const t = montar();

@@ -39,6 +39,13 @@ Leia os relatórios inteiros e escreva `achados.md`.
 5. **Se dois pedem coisas opostas,** escolha pelo contrato e diga o motivo. Se o contrato não resolve, ponha em "Precisa da pessoa".
 6. **Não perca nada.** Achado sem prova, ou que pode ser só dado fictício, continua na lista com esse aviso.
 
+Comece o arquivo com a contagem por gravidade e com **Para quem vai corrigir**, em poucas linhas, porque ele pode ser lido por um agente que não viu a revisão:
+
+- **O que foi revisado:** app, branch, commit e o que estava sem commit, do `revisado.md` ou do pedido. Se o código mudou depois, repita o passo do item antes de corrigir. O que não souber, diga que não sabe.
+- **Ordem:** da trava ao detalhe, juntando os itens que têm a mesma causa.
+- **Não corrigir** o que está em "Não mexer", "Sugestões" e "Precisa da pessoa".
+- **Ao terminar,** escrever `correcoes.md` nesta pasta: por número, o que mudou e em que tela, e o que ficou de fora e por quê. É por ele que uma conferência sabe o que olhar.
+
 Termine o arquivo com:
 
 - **Não mexer:** o que os revisores elogiaram.
@@ -56,7 +63,7 @@ Leia `achados.md`, `correcoes.md` e a última conferência de cada revisor. Escr
 - **Precisa de você:** decisões e sugestões, se houver.
 - Endereço para ver, caminho dos relatórios e onde o código mudou: a pasta e a branch, do `correcoes.md`.
 
-Só é "resolvido" o que um revisor conferiu. O que só quem corrigiu afirma vai como "corrigido, sem conferência". Se foi só revisão, diga que nada foi alterado e traga os achados por gravidade.
+Só é "resolvido" o que um revisor conferiu. O que só quem corrigiu afirma vai como "corrigido, sem conferência".
 
 ## Resposta
 

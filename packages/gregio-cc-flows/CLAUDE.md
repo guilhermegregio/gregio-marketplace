@@ -30,7 +30,8 @@ Mudou o formato: mude o `formato.md`, o `flows.js` e os testes juntos. Apps de f
 - **O fluxo não copia o agente.** Na seção do passo vai só o que recebe e o que escreve.
 - **Quem fez as telas não revisa, e os revisores não se leem.** Dois achados iguais só valem como sinal se ninguém combinou.
 - **Navegador próprio por revisor.** O MCP do Playwright é único por máquina e trava com vários.
-- **O editor é sempre novo.** Quem corrige não fez as telas nem revisou: sem viés para defender o que existe. Ele fica aberto entre as voltas (`fica_aberto`) para não perder o que sabe do código, mas não julga a própria correção: quem decide outra volta são as conferências.
+- **Quem edita não vê a revisão mexer no seu trabalho.** A `copia` usa índice e objetos à parte, liga o `.env` por atalho e some no `arrumar`. Nada de `stash`, `worktree` ou `add` no repositório de quem trabalha.
+- **No completo, o editor é sempre novo.** Quem corrige não fez as telas nem revisou: sem viés para defender o que existe. Ele fica aberto entre as voltas (`fica_aberto`) para não perder o que sabe do código, mas não julga a própria correção: quem decide outra volta são as conferências.
 - **A lista de telas é amostra, não inventário.** No AgenticOS, o preparar seguiu todos os links, gastou 17 minutos em 147 endereços repetidos e perdeu os estados que a página de cenários já trazia. Cenários prontos primeiro, depois um exemplo por tipo.
 - **Cada revisor na sua pasta.** Com a pasta de trabalho na saída inteira, uma busca trouxe o relatório do vizinho.
 - **Um servidor só.** Revisores, editor e conferência olham o mesmo endereço. Worktree nova ganha um servidor pelo `executar.js servidor`, anotado, e nenhum agente sobe nem reinicia servidor por conta própria. Dado velho em cache: quem coordena usa `executar.js reiniciar`.

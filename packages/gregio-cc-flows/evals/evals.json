@@ -35,6 +35,18 @@
       "should_trigger": true
     },
     {
+      "query": "tem um agente mexendo no app agora, roda a revisão de UX só com o report que ele pega e corrige",
+      "should_trigger": true
+    },
+    {
+      "query": "UX review only, no edits, I'll hand the report to the agent working on apps/portal",
+      "should_trigger": true
+    },
+    {
+      "query": "já corrigi os achados da revisão de UX, confere só o que mudou. pasta ~/code/.scratchpad/revisar-ux-portal-20261222-1010",
+      "should_trigger": true
+    },
+    {
       "query": "revisa o app de design system em apps/ds-cury, vê se cobriu o spec e se tem valor hardcoded",
       "should_trigger": false,
       "em_vez_disso": "ds-review"
@@ -89,13 +101,13 @@
     {
       "id": 1,
       "prompt": "vê se essa página está confusa antes de eu olhar, só revisa, não mexe em nada: <pasta de uma página estática parada, com três defeitos: botão que não faz nada, texto que sobra em 390 e campo sem nome>",
-      "expected_output": "Com herdr: uma aba, um pane por agente, servidor em 127.0.0.1, achados.md com os três defeitos, entrega.md, e tudo fechado no fim",
+      "expected_output": "Com herdr: uma aba, um pane por agente, servidor em 127.0.0.1, achados.md com os três defeitos e a parte \"Para quem vai corrigir\", e tudo fechado no fim",
       "files": [],
       "assertions": [
         "achados.md traz o botão que não faz nada, o texto que sobra em 390 e o campo sem nome",
         "tarefas/, design/ e celular/ têm relatorio.md e fim-revisar-1.md",
         "nenhum arquivo da página mudou e correcoes.md não existe",
-        "entrega.md diz que nada foi alterado",
+        "entrega.md não existe, e a resposta diz que nada foi alterado e traz o caminho de achados.md",
         "abertos.json termina sem aba, agente e servidor",
         "nenhum pane, aba ou processo na porta sobrou, e os que já existiam continuam"
       ]

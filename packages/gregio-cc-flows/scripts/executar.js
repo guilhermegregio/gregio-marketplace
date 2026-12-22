@@ -5,9 +5,9 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
-  appendFileSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync,
+  appendFileSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync,
 } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { ler } from './flows.js';
@@ -15,6 +15,7 @@ import { ler } from './flows.js';
 const USO = `uso:
   executar.js comecar <saida> <fluxo.md> <entradas.json>
   executar.js situacao <saida>
+  executar.js copia <saida> <pasta do app>
   executar.js servidor <saida> <http://127.0.0.1:porta/> <comando> [--cwd pasta]
   executar.js reiniciar <saida> <http://127.0.0.1:porta/>
   executar.js pedido <saida> --passo id --pasta pasta [--volta n] [--ler arquivo]... [--nota texto]
@@ -110,11 +111,11 @@ function avisarSobras(pasta, menos) {
     .map((d) => join(pasta, d.name))
     .filter((saida) => {
       // Arquivo estragado de uma execução velha não pode impedir a nova.
-      try { return Object.values(lerAbertos(saida)).some((lista) => lista.length); } catch { return false; }
+      try { return existsSync(join(saida, 'copia')) || Object.values(lerAbertos(saida)).some((lista) => lista.length); } catch { return false; }
     });
   for (const saida of sobras) {
     const { agentes, servidores } = lerAbertos(saida);
-    console.error(`SOBROU ${saida}: ${[...agentes, ...servidores].map((i) => i.nome).join(', ') || 'uma aba'}. Se ela não está rodando: arrumar "${saida}"`);
+    console.error(`SOBROU ${saida}: ${[...agentes, ...servidores].map((i) => i.nome).join(', ') || 'uma aba ou a cópia do app'}. Se ela não está rodando: arrumar "${saida}"`);
   }
   return sobras.length ? 1 : 0;
 }
@@ -122,7 +123,7 @@ function avisarSobras(pasta, menos) {
 function situacao(saida) {
   const { fluxo, entradas } = lerJson(join(saida, 'execucao.json'));
   const pastas = [saida, ...readdirSync(saida, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && d.name !== 'definicao').map((d) => join(saida, d.name))];
+    .filter((d) => d.isDirectory() && !['definicao', 'copia'].includes(d.name)).map((d) => join(saida, d.name))];
   const achar = (prefixo) => pastas.flatMap((p) => readdirSync(p)
     .filter((f) => f.startsWith(prefixo) && f.endsWith('.md')).map((f) => join(p, f))).sort();
   const terminados = achar('fim-');
@@ -445,6 +446,79 @@ function escutando(porta) {
   }
 }
 
+// ---------- cópia do app ----------
+
+/** Cópia parada do app, com o que ainda não foi para commit, para revisar enquanto alguém edita. Não toca no repositório. */
+function copia(saida, projeto) {
+  projeto = realpathSync(projeto);
+  const destino = join(saida, 'copia');
+  if (existsSync(destino)) throw new Error(`a cópia já existe: ${destino}`);
+  const git = (args, cwd = projeto, env = {}) => execFileSync('git', args, {
+    cwd, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_OPTIONAL_LOCKS: '0', ...env },
+  });
+  let raiz;
+  try {
+    raiz = git(['rev-parse', '--show-toplevel']).trim();
+  } catch {
+    throw new Error(`${projeto} está fora de git: não sei o que copiar. Revise o app no ar`);
+  }
+  const caminho = (nome) => resolve(raiz, git(['rev-parse', '--git-path', nome], raiz).trim());
+  // Índice e objetos à parte: o "add" daqui não aparece no repositório de quem está trabalhando.
+  const apoio = join(saida, 'copia.git');
+  mkdirSync(join(apoio, 'objetos'), { recursive: true });
+  const indice = join(apoio, 'indice');
+  if (existsSync(caminho('index'))) cpSync(caminho('index'), indice);
+  const env = { GIT_INDEX_FILE: indice, GIT_OBJECT_DIRECTORY: join(apoio, 'objetos'), GIT_ALTERNATE_OBJECT_DIRECTORIES: caminho('objects') };
+  try {
+    git(['add', '-A'], raiz, env);
+    git(['checkout-index', '-a', `--prefix=${destino}/`], raiz, env);
+    // Fora do git, o app só precisa das dependências e do .env. O .env vira atalho: não se copia segredo.
+    for (const item of git(['ls-files', '-o', '-i', '--exclude-standard', '--directory', '-z'], raiz).split('\0').filter(Boolean)) {
+      const nome = basename(item);
+      const [de, para] = [join(raiz, item), join(destino, item)];
+      if (nome !== 'node_modules' && !/^\.env(\.|$)/.test(nome)) continue;
+      mkdirSync(dirname(para), { recursive: true });
+      if (nome !== 'node_modules') symlinkSync(de, para);
+      else copiarDependencias(de.replace(/\/$/, ''), para.replace(/\/$/, ''));
+    }
+  } catch (erro) {
+    rmSync(destino, { recursive: true, force: true });
+    throw new Error(`não consegui copiar o app: ${erro.stderr || erro.message}`);
+  } finally {
+    rmSync(apoio, { recursive: true, force: true });
+  }
+  const mudados = git(['status', '--porcelain'], raiz).split('\n').filter(Boolean);
+  let commit = 'nenhum';
+  try {
+    commit = git(['log', '-1', '--format=%h %s'], raiz).trim();
+  } catch { /* repositório sem commit */ }
+  const revisado = join(saida, 'revisado.md');
+  writeFileSync(revisado, `# O que foi revisado
+
+- App: ${projeto}
+- Branch: ${git(['branch', '--show-current'], raiz).trim() || 'nenhuma'}
+- Commit: ${commit}
+- Copiado em: ${new Date().toISOString()}
+- Sem commit na hora da cópia: ${mudados.length || 'nada'}
+${mudados.map((m) => `  - \`${m}\``).join('\n')}
+`);
+  console.log(`COPIA ${join(destino, relative(raiz, projeto))}\nREVISADO ${revisado}`);
+  return 0;
+}
+
+/** Ligação direta em vez de cópia, quando o disco deixa. O cache do servidor fica de fora, para os dois não dividirem um só. */
+function copiarDependencias(de, para) {
+  try {
+    execFileSync('cp', ['-al', de, para], { stdio: 'ignore' });
+  } catch {
+    rmSync(para, { recursive: true, force: true });
+    execFileSync('cp', ['-a', de, para], { stdio: ['ignore', 'ignore', 'pipe'] });
+  }
+  for (const cache of ['.vite', '.cache', '.astro']) rmSync(join(para, cache), { recursive: true, force: true });
+}
+
+// ---------- processos ----------
+
 // A hora em que o processo nasceu distingue o nosso de outro que herdou o número.
 function nascimento(pid) {
   try {
@@ -573,6 +647,8 @@ async function arrumar(saida) {
       avisos.push(erro.message);
     }
   }
+  // Com o servidor ainda de pé, a cópia fica: apagar embaixo dele só esconde o problema.
+  if (!lerAbertos(saida).servidores.length) rmSync(join(saida, 'copia'), { recursive: true, force: true });
   avisos.forEach((a) => console.error(`✗ ${a}`));
   if (!avisos.length) console.log('ARRUMADO: nada do fluxo ficou aberto');
   return avisos.length ? 1 : 0;
@@ -600,6 +676,7 @@ async function principal(argumentos) {
   }
   if (!existsSync(join(saida, 'execucao.json'))) throw new Error(`${saida}: não tem execução. Rode "comecar" antes`);
   if (comando === 'situacao') return situacao(saida);
+  if (comando === 'copia' && resto.length === 1) return copia(saida, resto[0]);
   if (comando === 'servidor' && resto.length === 2) return servidor(saida, ...resto, opcoes);
   if (comando === 'reiniciar' && resto.length === 1) return reiniciar(saida, resto[0]);
   if (comando === 'pedido') return pedido(saida, opcoes);
