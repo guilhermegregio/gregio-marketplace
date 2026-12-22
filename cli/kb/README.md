@@ -35,7 +35,7 @@ Requer Node ≥ 20.6. Zero dependências de runtime.
 |---|---|---|
 | Autoria | `add`, `capture`, `new` | ingerir URL, captura rápida no inbox, nota a partir de template |
 | Vaults | `vault`, `aggregator` | criar/registrar vaults, sincronizar scaffold, regenerar índices (`vault index`), montar o vault agregador |
-| Registro | `project`, `group` | registrar repos (com o vault da casa), migrar a casa entre vaults (`project move`), agrupar em produtos lógicos |
+| Registro | `project`, `group` | registrar repos (com o vault da casa), migrar a casa entre vaults (`project move`), instalar os hooks do grafo (`project graph-hook`), agrupar em produtos lógicos |
 | Grafo | `graph build\|merge\|serve` | grafo central merge-ado, servido por MCP local |
 | Planos | `dev start\|check\|freeze\|run\|done` | ciclo spec → protótipo → behaviors (congelados, no vault) → código → finish |
 | Harness | `scaffold`, `doctor`, `status`, `map`, `rules`, `guard` | bootstrap da estação, diagnóstico do ambiente, trabalho não salvo, cobertura repo → kb → vault, rules por stack, hook `PreToolUse` |
@@ -129,6 +129,35 @@ kb vault index [--vault v] [--dry-run]         # regenera os índices derivados 
   só mostra o plano; o commit nos vaults/repo é seu.
 - **`kb vault index`** regenera `## Lista` de `10-projects/_index.md` e `## Ativos` de
   `30-plans/_index.md` a partir do frontmatter. Idempotente; sem `--vault`, todos.
+
+## Grafo no mesmo commit: `project graph-hook`
+
+```bash
+kb project graph-hook <nome>     # só os hooks git
+kb project init-hygiene <nome>   # hooks + .graphifyignore, .gitignore e .gitattributes (reescreve)
+```
+
+O `graphify hook install` refaz `graphify-out/graph.json` **depois** do commit, e o arquivo
+sempre sobra modificado. O pre-commit do kb refaz o grafo **antes** e o põe no mesmo commit;
+o rebuild do post-commit chega ao mesmo conteúdo e não regrava nada. `project add` e
+`init-hygiene` também o instalam. O hook é `sh` puro e não depende do kb para rodar.
+
+- **Quando roda:** só se há código staged que o graphify indexa e o `graph.json` da raiz é
+  versionado. Não roda em rebase, merge ou cherry-pick, nem em commit só de texto.
+- **Nunca barra o commit:** graphify ausente, com erro ou lento gera um aviso de uma linha,
+  e o grafo volta ao que era. Log em `<git-dir>/kb-graph-hook.log`.
+- **Variáveis:** `KB_GRAPH_HOOK_TIMEOUT` (segundos, padrão 60) e `GRAPHIFY_SKIP_HOOK=1`.
+- **Pre-commit que já existe** é preservado e roda primeiro; se falhar, o commit para. O kb
+  só troca o que está entre os marcadores `kb-graph-hook`. Hook que não é shell, é symlink
+  ou está sem `+x` não é tocado: o comando avisa.
+- **Onde instala:** no diretório que o git usa (`core.hooksPath` incluso; no husky 9, em
+  `.husky/`). Se ele for versionado ou global, o hook vale para todos que o usam.
+
+Limites: o graphify lê o diretório de trabalho, não o índice, então num commit parcial o
+grafo inclui também o que ainda não foi commitado. Em monorepo, os grafos dos subprojetos
+(`apps/*/graphify-out/`) não são atualizados por este hook. E `.md`/`.mdx` não disparam o
+rebuild, embora o graphify os indexe se não estiverem no `.graphifyignore` (a base do kb
+ignora `*.md`, mas não `*.mdx`): nesse caso o post-commit ainda pode deixar o grafo modificado.
 
 ## Bootstrap de estação nova
 

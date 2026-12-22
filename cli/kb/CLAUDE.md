@@ -40,6 +40,8 @@ kb new --vault <n> --type contract --project <p> --title <t> [--plan slug]   # c
 # Registro (repos → grafo central)
 kb project add <path> [--group g] [--vault v]   # registra repo (auto-detecta monorepo) + hygiene + hook; --vault fixa o vault da casa
 kb project list | scan <n> | remove <n>
+kb project init-hygiene <n>             # hygiene + hooks (post-commit do graphify + pre-commit do grafo)
+kb project graph-hook <n>               # só os hooks, sem reescrever .graphifyignore/.gitignore/.gitattributes
 kb project link-claude <n> | --all      # materializa o cross-link repo↔vault no CLAUDE.md
 kb project move <n> --to-vault <v> [--from-vault v] [--dry-run] [--no-link]   # migra a casa entre vaults
 kb vault index [--vault v] [--dry-run]  # regenera "## Lista" de 10-projects e "## Ativos" de 30-plans pelo frontmatter
