@@ -88,12 +88,14 @@ Só então `kb dev run` (ou execução manual task a task). Detalhe em
 ## Despacho distribuído (execução das tasks)
 
 O orquestrador NÃO implementa a task no próprio contexto — **despacha** para o agente
-claude que o `wtree` já abre no worktree, e recebe só um resumo:
+claude que o `wtree` abre no worktree já com a tarefa, e recebe só um resumo. A task vai
+em sessão **limpa** (o prompt é autocontido); o passo a passo de modo, prompt e saída está
+na skill `wtree` deste plugin:
 
 ```bash
-herdr pane send-text "$PANE" "<prompt autocontido + 'termine com RESULTADO:'>"
-sleep 1; herdr pane send-keys "$PANE" Enter          # Enter separado (paste é lento)
-herdr agent wait "$PANE" --until working --timeout 15000 || reenviar Enter
+# prompt autocontido + 'termine com RESULTADO:' em ~/code/.scratchpad/wtree-<branch>.md
+out=$(wtree <branch> --prompt-file ~/code/.scratchpad/wtree-<branch>.md --no-focus)
+PANE=$(sed -n 's/^pane=//p' <<<"$out")    # erro "tarefa não enviada"? ler o pane e reenviar
 herdr agent wait "$PANE" --timeout 900000   # SEM --until: volta em idle | done | BLOCKED
 herdr agent get "$PANE"                     # blocked? → ler a pergunta e responder
 herdr agent read "$PANE" --source recent-unwrapped --lines 60   # buscar RESULTADO:
