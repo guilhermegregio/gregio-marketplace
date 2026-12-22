@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { loadConfig, getVault, defaultVault, getProject } from '../../config.js';
 import { expandPath } from '../../paths.js';
 import { loadPlan, buildDag, scopeOverlaps } from './plan.js';
@@ -55,10 +56,16 @@ export async function run({ positionals, opts }) {
       // significaria trabalhar direto na branch principal.
       console.log(`  ⚠️  ${t.id}: ${t.fm.repo} está na main — crie o worktree ANTES de despachar:`);
     }
-    console.log(`  wtree ${branch} --herdr   # depois: injete tasks/${t.id}*.md no pane AI`);
+    // Caminho absoluto: a linha tem de funcionar copiada e colada de qualquer pasta.
+    console.log(`  wtree ${branch} --no-focus --prompt-file ${shellQuote(resolve(t.path))}`);
   }
   console.log('\nAo cada task reportar done: verifique `git diff --name-only ⊆ scope`,');
   console.log('faça o merge LOCAL na branch de integração, e re-rode `kb dev run` para a próxima onda.');
+}
+
+// Aspas simples só quando o caminho tem algo que o shell interpretaria.
+function shellQuote(s) {
+  return /^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`;
 }
 
 // Branch atual do repo de uma task: 'main' | 'feature' | null (repo desconhecido).
