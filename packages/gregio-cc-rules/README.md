@@ -26,7 +26,7 @@ aplicam mais (rules próprias do repo, sem o marcador, ficam).
 
 | rule | stacks | assunto |
 |---|---|---|
-| `common` | todos | escopo explícito, gatilho por estado real, build verde ≠ integração |
+| `common` | todos | escopo explícito, gatilho por estado real, quem sobe servidor derruba, build verde ≠ integração |
 | `next-server` | next | server actions escopadas, revalidate, fronteira de package |
 | `next-client` | next | `use client`, cor de ação × informação, rota como parâmetro |
 | `astro-ds` | astro | protótipos espelham produção, página de cenários, tokens do DS, zero CDN |

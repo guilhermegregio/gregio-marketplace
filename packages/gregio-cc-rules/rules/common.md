@@ -1,7 +1,7 @@
 ---
 rule: common
 stacks: [all]
-version: 1
+version: 2
 ---
 
 # Regras comuns
@@ -45,6 +45,16 @@ if (activeMacrocycles.some((m) => m.modality_id === modality.id)) showNotice();
 
 Antes de um `update`/`delete` em lote, pergunte: *o que mais casa com esse filtro?*
 Falta de um `.eq()` já arquivou dados de um produto vizinho em produção.
+
+## Quem sobe, derruba
+
+Dev server, preview, watch, túnel, container: o que você abriu fecha antes de dizer que
+terminou, inclusive quando a tarefa falha no meio. Servidor esquecido ocupa porta e
+memória, e mostra uma versão velha do app a quem abrir depois, que revisa a tela errada.
+
+- Anote a porta e o pane ou processo na hora de abrir. No fim, confira que a porta está livre.
+- Precisa ficar no ar? Diga na resposta: porta, onde roda e por quê.
+- Feche só o que é seu. Porta ocupada por outro: use outra e avise, não derrube.
 
 ## Comentário explica o porquê, não o quê
 

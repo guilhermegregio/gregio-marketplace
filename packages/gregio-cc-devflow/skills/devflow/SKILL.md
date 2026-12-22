@@ -116,6 +116,7 @@ agente diretamente) e faz o merge — SEMPRE serial, agente de task nunca mergei
 git -C <worktree> status --short; git log --oneline main..<branch>   # os dois vazios
 wtree --rm <branch>            # tira worktree, branch e workspace do herdr
 herdr agent list               # nenhum agente seu parado
+ss -ltnp                       # nenhuma porta sua aberta: dev server, preview, watch
 ```
 
 Vale também para agente de revisão, pane e servidor que você abriu: acabou o passo, feche.

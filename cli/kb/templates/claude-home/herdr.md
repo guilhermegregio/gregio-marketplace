@@ -2,7 +2,7 @@
 block: herdr
 profiles: [all]
 order: 30
-version: 2
+version: 3
 ---
 
 # EXECUÇÃO DE COMANDOS — herdr obrigatório
@@ -33,8 +33,11 @@ herdr pane wait-output --regex "ready|listening" --timeout 60000 "$PANE"
 herdr pane read "$PANE" --source recent --lines 40
 ```
 
-Ao terminar: `herdr pane close "$PANE"`. Se o processo deve continuar vivo, deixe
-aberto e **me diga o pane id** no fim da resposta.
+**Subiu, derruba.** Dev server, preview, watch, túnel: tudo que você abriu fecha antes de
+você dizer que terminou, com `herdr pane close "$PANE"`, e a porta fica livre
+(`ss -ltnp`). Vale também quando a tarefa falha ou para no meio. Se eu preciso dele no ar,
+deixe aberto e **me diga o pane id, a porta e o motivo** no fim da resposta. Servidor que
+você não abriu é meu ou de outra sessão: não derrube, avise.
 
 Para qualquer coisa além dessa receita (spawnar agente, coordenar panes, ler pane
 vizinho, esperar status de agente) — **leia a skill `herdr` antes de improvisar**.
