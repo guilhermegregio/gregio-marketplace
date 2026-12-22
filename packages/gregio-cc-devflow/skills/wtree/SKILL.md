@@ -63,6 +63,14 @@ PANE=$(sed -n 's/^pane=//p' <<<"$out"); WS=$(sed -n 's/^workspace=//p' <<<"$out"
 DIR=$(sed -n 's/^dir=//p' <<<"$out")
 ```
 
+Em seguida, registre quem abriu, para o AgenticOS mostrar a sessão nova abaixo desta. Não
+falha nem atrapalha quando o app não existe:
+
+```bash
+"${CLAUDE_PLUGIN_ROOT}/skills/wtree/scripts/registrar-sessao.sh" "$PANE" \
+  --plano <vault>/<slug>#<Txx>      # ou --card <id>, --projeto <vault>/<projeto>; sem trabalho, só o pane
+```
+
 Responda à pessoa com modo, branch, pasta e pane. Se o `wtree` sair com erro dizendo que
 a tarefa **não foi enviada** (o Claude parou numa pergunta ou não abriu), a worktree
 continua lá: leia o pane (`herdr pane read "$PANE" --source recent --lines 40`), resolva e

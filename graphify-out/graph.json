@@ -928,8 +928,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_bin_kb",
-      "community": 1,
-      "community_name": "doctor.js",
+      "community": 24,
+      "community_name": "dev/freeze.js",
       "norm_label": "kb.js"
     },
     {
@@ -939,8 +939,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "cli_kb_bin_kb_commands",
-      "community": 1,
-      "community_name": "doctor.js",
+      "community": 24,
+      "community_name": "dev/freeze.js",
       "norm_label": "commands"
     },
     {
@@ -951,8 +951,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_bin_kb_main",
-      "community": 1,
-      "community_name": "doctor.js",
+      "community": 24,
+      "community_name": "dev/freeze.js",
       "norm_label": "main()"
     },
     {
@@ -1479,8 +1479,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_args",
-      "community": 1,
-      "community_name": "doctor.js",
+      "community": 24,
+      "community_name": "dev/freeze.js",
       "norm_label": "args.js"
     },
     {
@@ -1491,8 +1491,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_args_parseargs",
-      "community": 1,
-      "community_name": "doctor.js",
+      "community": 24,
+      "community_name": "dev/freeze.js",
       "norm_label": "parseargs()"
     },
     {
@@ -1503,8 +1503,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_args_aslist",
-      "community": 1,
-      "community_name": "doctor.js",
+      "community": 24,
+      "community_name": "dev/freeze.js",
       "norm_label": "aslist()"
     },
     {
@@ -1669,7 +1669,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_add",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "add.js"
     },
     {
@@ -1681,7 +1681,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_add_run",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "run()"
     },
     {
@@ -1693,7 +1693,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_add_titlefromingest",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "titlefromingest()"
     },
     {
@@ -1705,7 +1705,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_add_smartcategory",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "smartcategory()"
     },
     {
@@ -1716,7 +1716,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_capture",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "capture.js"
     },
     {
@@ -1728,7 +1728,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_capture_run",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "run()"
     },
     {
@@ -1739,7 +1739,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_check",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "check.js"
     },
     {
@@ -1751,7 +1751,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_check_run",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "run()"
     },
     {
@@ -1763,7 +1763,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_check_resolverepo",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "resolverepo()"
     },
     {
@@ -1775,7 +1775,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_check_today",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "today()"
     },
     {
@@ -1786,7 +1786,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_done",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "done.js"
     },
     {
@@ -1798,7 +1798,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_done_run",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "run()"
     },
     {
@@ -1810,7 +1810,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_done_updatemoc",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "updatemoc()"
     },
     {
@@ -1822,7 +1822,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_done_today",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "today()"
     },
     {
@@ -1833,7 +1833,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_freeze",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "dev/freeze.js"
     },
     {
@@ -1845,7 +1845,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_freeze_runfreeze",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "runfreeze()"
     },
     {
@@ -1857,7 +1857,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_freeze_rununfreeze",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "rununfreeze()"
     },
     {
@@ -1869,7 +1869,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_freeze_runfrozen",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "runfrozen()"
     },
     {
@@ -1881,7 +1881,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_freeze_unfreezetarget",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "unfreezetarget()"
     },
     {
@@ -1926,7 +1926,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "plan.js"
     },
     {
@@ -1938,7 +1938,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan_plandir",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "plandir()"
     },
     {
@@ -1950,7 +1950,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan_loadplan",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "loadplan()"
     },
     {
@@ -1962,7 +1962,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan_builddag",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "builddag()"
     },
     {
@@ -1974,7 +1974,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan_norm",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "norm()"
     },
     {
@@ -1986,7 +1986,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan_scopeoverlaps",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "scopeoverlaps()"
     },
     {
@@ -1998,7 +1998,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_plan_readyset",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "readyset()"
     },
     {
@@ -2009,7 +2009,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_run",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "run.js"
     },
     {
@@ -2021,7 +2021,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_run_run",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "run()"
     },
     {
@@ -2033,7 +2033,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_run_shellquote",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "shellquote()"
     },
     {
@@ -2045,7 +2045,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_run_repobranchstate",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "repobranchstate()"
     },
     {
@@ -2057,7 +2057,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_run_computewaves",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "computewaves()"
     },
     {
@@ -2067,8 +2067,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_start",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "start.js"
     },
     {
@@ -2079,8 +2079,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_start_run",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "run()"
     },
     {
@@ -2091,8 +2091,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_dev_start_ensureprojecthouse",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "ensureprojecthouse()"
     },
     {
@@ -2312,7 +2312,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "graph.js"
     },
     {
@@ -2324,7 +2324,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_centralpath",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "centralpath()"
     },
     {
@@ -2336,7 +2336,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_sourcegraphpath",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "sourcegraphpath()"
     },
     {
@@ -2348,7 +2348,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_run",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "run()"
     },
     {
@@ -2360,7 +2360,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_scopedsources",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "scopedsources()"
     },
     {
@@ -2372,7 +2372,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_build",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "build()"
     },
     {
@@ -2384,7 +2384,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_mergeonly",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "mergeonly()"
     },
     {
@@ -2396,7 +2396,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_domerge",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "domerge()"
     },
     {
@@ -2408,7 +2408,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_graph_servecmd",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "servecmd()"
     },
     {
@@ -2419,7 +2419,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_group",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "group.js"
     },
     {
@@ -2431,7 +2431,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_group_run",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "run()"
     },
     {
@@ -2443,7 +2443,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_group_create",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "create()"
     },
     {
@@ -2455,7 +2455,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_group_addmembers",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "addmembers()"
     },
     {
@@ -2467,7 +2467,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_group_rmmember",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "rmmember()"
     },
     {
@@ -2479,7 +2479,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_group_list",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "list()"
     },
     {
@@ -2665,8 +2665,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_new",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "new.js"
     },
     {
@@ -2677,8 +2677,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_new_run",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "run()"
     },
     {
@@ -2689,7 +2689,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "project.js"
     },
     {
@@ -2701,7 +2701,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_run",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "run()"
     },
     {
@@ -2713,7 +2713,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_applytoproject",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "applytoproject()"
     },
     {
@@ -2725,7 +2725,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_targetsof",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "targetsof()"
     },
     {
@@ -2737,7 +2737,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_installprecommits",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "installprecommits()"
     },
     {
@@ -2749,7 +2749,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_add",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "add()"
     },
     {
@@ -2761,7 +2761,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_inithygiene",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "inithygiene()"
     },
     {
@@ -2773,7 +2773,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_graphhook",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "graphhook()"
     },
     {
@@ -2785,7 +2785,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_linkclaude",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "linkclaude()"
     },
     {
@@ -2797,7 +2797,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_list",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "list()"
     },
     {
@@ -2809,7 +2809,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_remove",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "remove()"
     },
     {
@@ -2821,7 +2821,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_project_scan",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "scan()"
     },
     {
@@ -3100,7 +3100,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "vault.js"
     },
     {
@@ -3112,7 +3112,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_run",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "run()"
     },
     {
@@ -3124,7 +3124,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_list",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "list()"
     },
     {
@@ -3136,7 +3136,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_create",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "create()"
     },
     {
@@ -3148,7 +3148,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_register",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "register()"
     },
     {
@@ -3160,7 +3160,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_unregister",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "unregister()"
     },
     {
@@ -3172,7 +3172,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_sync",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "sync()"
     },
     {
@@ -3184,7 +3184,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_index",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "index()"
     },
     {
@@ -3196,7 +3196,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_commands_vault_aggregator",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "aggregator()"
     },
     {
@@ -3206,8 +3206,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_config",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "config.js"
     },
     {
@@ -3217,8 +3217,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_default_config",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "default_config"
     },
     {
@@ -3230,7 +3230,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_findonpath",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "findonpath()"
     },
     {
@@ -3242,7 +3242,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_resolvepythoninterp",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "resolvepythoninterp()"
     },
     {
@@ -3254,7 +3254,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_loadconfig",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "loadconfig()"
     },
     {
@@ -3266,7 +3266,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_saveconfig",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "saveconfig()"
     },
     {
@@ -3278,7 +3278,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_validateconfig",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "validateconfig()"
     },
     {
@@ -3290,7 +3290,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_getvault",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "getvault()"
     },
     {
@@ -3302,7 +3302,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_defaultvault",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "defaultvault()"
     },
     {
@@ -3313,7 +3313,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_getproject",
-      "community": 24,
+      "community": 25,
       "community_name": "expandPath",
       "norm_label": "getproject()"
     },
@@ -3326,7 +3326,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_getgroup",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "getgroup()"
     },
     {
@@ -3338,7 +3338,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_graphsources",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "graphsources()"
     },
     {
@@ -3350,7 +3350,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_config_grouprepos",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "grouprepos()"
     },
     {
@@ -3360,8 +3360,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "contracts.js"
     },
     {
@@ -3372,8 +3372,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_projectsroot",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "projectsroot()"
     },
     {
@@ -3384,8 +3384,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_housefolder",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "housefolder()"
     },
     {
@@ -3396,8 +3396,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_behaviorsdir",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "behaviorsdir()"
     },
     {
@@ -3408,8 +3408,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_contractvariants",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "contractvariants()"
     },
     {
@@ -3420,8 +3420,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_pick",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "pick()"
     },
     {
@@ -3432,8 +3432,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_contractcandidates",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "contractcandidates()"
     },
     {
@@ -3444,8 +3444,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_warnlegacyformat",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "warnlegacyformat()"
     },
     {
@@ -3456,8 +3456,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_resolvecontract",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "resolvecontract()"
     },
     {
@@ -3467,8 +3467,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_test",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "contracts.test.js"
     },
     {
@@ -3479,8 +3479,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_test_vaultwith",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "vaultwith()"
     },
     {
@@ -3491,8 +3491,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_contracts_test_config",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "config()"
     },
     {
@@ -3503,7 +3503,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "kb/freeze.js"
     },
     {
@@ -3526,7 +3526,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_readindex",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "readindex()"
     },
     {
@@ -3538,7 +3538,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_writeindex",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "writeindex()"
     },
     {
@@ -3550,7 +3550,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_sha",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "sha()"
     },
     {
@@ -3562,7 +3562,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_freeze",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "freeze()"
     },
     {
@@ -3574,7 +3574,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_unfreeze",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "unfreeze()"
     },
     {
@@ -3586,7 +3586,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_frozenentryfor",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "frozenentryfor()"
     },
     {
@@ -3598,7 +3598,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_freeze_driftedfiles",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "driftedfiles()"
     },
     {
@@ -3608,8 +3608,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "frontmatter.js"
     },
     {
@@ -3620,8 +3620,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_parsescalar",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "parsescalar()"
     },
     {
@@ -3632,8 +3632,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_parseinlinearray",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "parseinlinearray()"
     },
     {
@@ -3644,8 +3644,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_parse",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "parse()"
     },
     {
@@ -3656,8 +3656,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_needsquote",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "needsquote()"
     },
     {
@@ -3668,8 +3668,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_serializescalar",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "serializescalar()"
     },
     {
@@ -3680,8 +3680,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_stringify",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "stringify()"
     },
     {
@@ -3693,7 +3693,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_merge",
       "community": 24,
-      "community_name": "expandPath",
+      "community_name": "dev/freeze.js",
       "norm_label": "merge()"
     },
     {
@@ -3703,8 +3703,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_test",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "frontmatter.test.js"
     },
     {
@@ -3714,8 +3714,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "cli_kb_src_kb_frontmatter_test_md",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "md"
     },
     {
@@ -3726,7 +3726,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "graphify.js"
     },
     {
@@ -3738,7 +3738,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify_run",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "run()"
     },
     {
@@ -3750,7 +3750,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify_ingesturl",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "ingesturl()"
     },
     {
@@ -3762,7 +3762,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify_updategraph",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "updategraph()"
     },
     {
@@ -3774,7 +3774,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify_buildmonoreporoot",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "buildmonoreporoot()"
     },
     {
@@ -3786,7 +3786,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify_mergegraphs",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "mergegraphs()"
     },
     {
@@ -3798,7 +3798,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_graphify_serve",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "serve()"
     },
     {
@@ -3808,8 +3808,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_note",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "note.js"
     },
     {
@@ -3819,8 +3819,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "cli_kb_src_kb_note_combining",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "combining"
     },
     {
@@ -3831,8 +3831,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_note_slugify",
-      "community": 6,
-      "community_name": "add.js",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "slugify()"
     },
     {
@@ -3843,8 +3843,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_note_noteid",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "noteid()"
     },
     {
@@ -3855,8 +3855,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_note_today",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "today()"
     },
     {
@@ -3867,8 +3867,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_note_uniquepath",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "uniquepath()"
     },
     {
@@ -3879,8 +3879,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_note_buildfrontmatter",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "buildfrontmatter()"
     },
     {
@@ -3890,8 +3890,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "paths.js"
     },
     {
@@ -3901,8 +3901,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_here",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "here"
     },
     {
@@ -3912,8 +3912,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_engine_root",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "engine_root"
     },
     {
@@ -3923,8 +3923,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_config_example_path",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "config_example_path"
     },
     {
@@ -3935,7 +3935,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_vault_skeleton",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "vault_skeleton"
     },
     {
@@ -3946,7 +3946,7 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_expandpath",
-      "community": 24,
+      "community": 25,
       "community_name": "expandPath",
       "norm_label": "expandpath()"
     },
@@ -3957,8 +3957,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_config_dir",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "config_dir"
     },
     {
@@ -3968,8 +3968,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_state_dir",
-      "community": 24,
-      "community_name": "expandPath",
+      "community": 6,
+      "community_name": "paths.js",
       "norm_label": "state_dir"
     },
     {
@@ -3991,7 +3991,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_paths_central_graph_default",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "central_graph_default"
     },
     {
@@ -4085,7 +4085,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "registry.js"
     },
     {
@@ -4096,7 +4096,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_pkg_markers",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "pkg_markers"
     },
     {
@@ -4107,7 +4107,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_workspace_dirs",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "workspace_dirs"
     },
     {
@@ -4119,7 +4119,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_haspackagemarker",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "haspackagemarker()"
     },
     {
@@ -4131,7 +4131,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_detectsubprojects",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "detectsubprojects()"
     },
     {
@@ -4143,7 +4143,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_upsertvault",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "upsertvault()"
     },
     {
@@ -4155,7 +4155,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_removevault",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "removevault()"
     },
     {
@@ -4167,7 +4167,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_upsertproject",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "upsertproject()"
     },
     {
@@ -4179,7 +4179,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_removeproject",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "removeproject()"
     },
     {
@@ -4191,7 +4191,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_upsertgroup",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "upsertgroup()"
     },
     {
@@ -4203,7 +4203,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_registry_validatemembers",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "validatemembers()"
     },
     {
@@ -4379,8 +4379,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_repo_hygiene_installhook",
-      "community": 25,
-      "community_name": "loadConfig",
+      "community": 0,
+      "community_name": "repo-hygiene.js",
       "norm_label": "installhook()"
     },
     {
@@ -4391,8 +4391,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_repo_hygiene_installhookonly",
-      "community": 25,
-      "community_name": "loadConfig",
+      "community": 0,
+      "community_name": "repo-hygiene.js",
       "norm_label": "installhookonly()"
     },
     {
@@ -4696,8 +4696,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "cli_kb_src_kb_routing",
-      "community": 6,
-      "community_name": "add.js",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "routing.js"
     },
     {
@@ -4707,8 +4707,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "cli_kb_src_kb_routing_categories",
-      "community": 6,
-      "community_name": "add.js",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "categories"
     },
     {
@@ -4719,8 +4719,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_routing_resolvesubfolder",
-      "community": 6,
-      "community_name": "add.js",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "resolvesubfolder()"
     },
     {
@@ -4731,8 +4731,8 @@
       "_callable": true,
       "_origin": "ast",
       "id": "cli_kb_src_kb_routing_resolvenewtarget",
-      "community": 6,
-      "community_name": "add.js",
+      "community": 33,
+      "community_name": "start.js",
       "norm_label": "resolvenewtarget()"
     },
     {
@@ -4744,7 +4744,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_routing_infercategoryfrommedia",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "infercategoryfrommedia()"
     },
     {
@@ -4756,7 +4756,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_routing_guessmediatype",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "guessmediatype()"
     },
     {
@@ -4767,7 +4767,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "templates.js"
     },
     {
@@ -4779,7 +4779,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates_scaffoldvault",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "scaffoldvault()"
     },
     {
@@ -4791,7 +4791,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates_rendertokens",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "rendertokens()"
     },
     {
@@ -4803,7 +4803,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates_renderscaffoldfile",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "renderscaffoldfile()"
     },
     {
@@ -4815,7 +4815,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates_substitutetokens",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "substitutetokens()"
     },
     {
@@ -4827,7 +4827,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates_listscaffoldfiles",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "listscaffoldfiles()"
     },
     {
@@ -4839,7 +4839,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_templates_filemtime",
       "community": 25,
-      "community_name": "loadConfig",
+      "community_name": "expandPath",
       "norm_label": "filemtime()"
     },
     {
@@ -4850,7 +4850,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "vault-graph.js"
     },
     {
@@ -4861,7 +4861,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph_fm_fields",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "fm_fields"
     },
     {
@@ -4873,7 +4873,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph_stripext",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "stripext()"
     },
     {
@@ -4885,7 +4885,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph_buildindex",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "buildindex()"
     },
     {
@@ -4897,7 +4897,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph_resolvetarget",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "resolvetarget()"
     },
     {
@@ -4909,7 +4909,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph_resolvecontract",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "resolvecontract()"
     },
     {
@@ -4921,7 +4921,7 @@
       "_origin": "ast",
       "id": "cli_kb_src_kb_vault_graph_enrichvaultgraph",
       "community": 6,
-      "community_name": "add.js",
+      "community_name": "paths.js",
       "norm_label": "enrichvaultgraph()"
     },
     {
@@ -5980,6 +5980,36 @@
       "community": 12,
       "community_name": "validate-manifest.js",
       "norm_label": "main()"
+    },
+    {
+      "label": "registrar-sessao.sh",
+      "file_type": "code",
+      "source_file": "packages/gregio-cc-devflow/skills/wtree/scripts/registrar-sessao.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "packages_gregio_cc_devflow_skills_wtree_scripts_registrar_sessao",
+      "community": 34,
+      "community_name": "registrar-sessao.sh",
+      "norm_label": "registrar-sessao.sh"
+    },
+    {
+      "label": "registrar-sessao.sh script",
+      "file_type": "code",
+      "source_file": "packages/gregio-cc-devflow/skills/wtree/scripts/registrar-sessao.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "packages_gregio_cc_devflow_skills_wtree_scripts_registrar_sessao_sh__entry",
+      "community": 34,
+      "community_name": "registrar-sessao.sh",
+      "norm_label": "registrar-sessao.sh script"
     },
     {
       "label": "gregio-cc-flows/package.json",
@@ -22525,6 +22555,17 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "packages/gregio-cc-devflow/skills/wtree/scripts/registrar-sessao.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "packages_gregio_cc_devflow_skills_wtree_scripts_registrar_sessao",
+      "target": "packages_gregio_cc_devflow_skills_wtree_scripts_registrar_sessao_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "packages/gregio-cc-flows/package.json",
       "source_location": "L5",
       "weight": 1.0,
@@ -24654,5 +24695,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ea30aa8d0ee176dcefcfd770bc8b5f204dd98be6"
+  "built_at_commit": "37a24053e83deb1c55a4f2c5028985678c255ee1"
 }

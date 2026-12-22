@@ -96,6 +96,7 @@ na skill `wtree` deste plugin:
 # prompt autocontido + 'termine com RESULTADO:' em ~/code/.scratchpad/wtree-<branch>.md
 out=$(wtree <branch> --prompt-file ~/code/.scratchpad/wtree-<branch>.md --no-focus)
 PANE=$(sed -n 's/^pane=//p' <<<"$out")    # erro "tarefa não enviada"? ler o pane e reenviar
+"${CLAUDE_PLUGIN_ROOT}/skills/wtree/scripts/registrar-sessao.sh" "$PANE" --plano <vault>/<slug>#<Txx>  # quem abriu quem
 herdr agent wait "$PANE" --timeout 900000   # SEM --until: volta em idle | done | BLOCKED
 herdr agent get "$PANE"                     # blocked? → ler a pergunta e responder
 herdr agent read "$PANE" --source recent-unwrapped --lines 60   # buscar RESULTADO:
