@@ -1,0 +1,165 @@
+#!/bin/sh
+# kb-graph-hook-user-start
+# Gerenciado por `kb project graph-hook`; não edite entre os marcadores kb-graph-hook.
+# O hook do usuário (o que vem logo abaixo, se houver) roda dentro deste subshell: um
+# `exit` ou `exec` dele encerra só o subshell, e a falha dele continua barrando o commit.
+( :
+# kb-graph-hook-user-end
+# kb-graph-hook-start
+)
+_kb_gh_status=$?
+[ "$_kb_gh_status" -eq 0 ] || exit "$_kb_gh_status"
+
+# Põe o grafo do graphify (graphify-out/graph.json) no mesmo commit do código. O hook
+# post-commit do graphify refaz o grafo DEPOIS do commit e deixaria o arquivo modificado.
+# Nunca barra o commit: se algo falha, avisa em uma linha e segue com o grafo anterior.
+#   GRAPHIFY_SKIP_HOOK=1       pula este hook (e os do graphify)
+#   KB_GRAPH_HOOK_TIMEOUT=60   limite em segundos
+(
+  set +eu
+
+  kb_warn() {
+    echo "[kb graph-hook] $1; o commit segue sem atualizar o grafo." >&2
+  }
+
+  # Mata o processo e os descendentes: `timeout` não existe no macOS, e o graphify abre
+  # um pool de workers que sobreviveria à morte do pai.
+  kb_kill_tree() {
+    for kb_child in $(ps -A -o pid= -o ppid= 2>/dev/null | awk -v p="$1" '$2 == p { print $1 }'); do
+      kb_kill_tree "$kb_child"
+    done
+    kill -KILL "$1" 2>/dev/null
+  }
+
+  # Verdadeiro se algum caminho da lista $1 não é ignorado (.graphifyignore, .gitignore).
+  kb_any_indexed() {
+    kb_total=$(printf '%s\n' "$1" | awk 'length { n++ } END { print n + 0 }')
+    [ "$kb_total" -gt 0 ] || return 1
+    kb_ignored=$(printf '%s\n' "$1" |
+      git -c core.quotePath=false -c core.excludesFile="$PWD/.graphifyignore" \
+        check-ignore --no-index --stdin 2>/dev/null | awk 'END { print NR }')
+    [ "$kb_ignored" -lt "$kb_total" ]
+  }
+
+  [ "${GRAPHIFY_SKIP_HOOK:-0}" = "1" ] && exit 0
+
+  kb_dir=$(git rev-parse --git-dir 2>/dev/null) || exit 0
+  for kb_state in rebase-merge rebase-apply MERGE_HEAD CHERRY_PICK_HEAD; do
+    [ -e "$kb_dir/$kb_state" ] && exit 0
+  done
+
+  # Raiz de monorepo não versiona o grafo: não há o que commitar.
+  kb_graph=graphify-out/graph.json
+  git ls-files --error-unmatch -- "$kb_graph" >/dev/null 2>&1 || exit 0
+
+  # Só código paga o rebuild. Lista = CODE_EXTENSIONS + manifestos do graphify 0.9.34;
+  # "?" marca arquivo sem extensão, que o graphify indexa quando tem shebang.
+  # --no-renames: o nome antigo também conta (código apagado ou renomeado muda o grafo).
+  kb_staged=$(git -c core.quotePath=false diff --cached --name-only --no-renames 2>/dev/null | awk '
+    BEGIN {
+      n = split("py ts tsx mts cts js jsx mjs cjs ejs ets go rs java groovy gradle cpp cc cxx c h hpp cu cuh metal rb rake swift kt kts cs scala php lua luau toc zig ps1 psm1 psd1 ex exs m mm jl vue svelte astro dart v sv svh sql r f f90 f95 f03 f08 pas pp dpr dpk lpr inc dfm lfm lpk sh bash json tf tfvars hcl dm dme dmi dmm dmf sln slnx csproj fsproj vbproj xaml razor cshtml cls trigger", a, " ")
+      for (i = 1; i <= n; i++) code[a[i]] = 1
+      n = split("apm.yml apm.yaml pyproject.toml go.mod pom.xml", a, " ")
+      for (i = 1; i <= n; i++) manifest[a[i]] = 1
+    }
+    {
+      base = $0
+      gsub(/^"|"$/, "", base)
+      if (base ~ /(^|\/)graphify-out\//) next
+      sub(/.*\//, "", base)
+      base = tolower(base)
+      if (base in manifest) { print; next }
+      if (match(base, /\.[^.]+$/) && RSTART > 1) {
+        if (substr(base, RSTART + 1) in code) print
+      } else print "?" $0
+    }')
+
+  if ! kb_any_indexed "$(printf '%s\n' "$kb_staged" | awk '!/^\?/')"; then
+    kb_found=$(printf '%s\n' "$kb_staged" | awk '/^\?/ { print substr($0, 2) }' |
+      while IFS= read -r kb_path; do
+        kb_head=$({ git cat-file blob ":$kb_path" || git cat-file blob "HEAD:$kb_path"; } 2>/dev/null |
+          awk 'NR == 1 { print substr($0, 1, 2) } { exit }')
+        [ "$kb_head" = '#!' ] && kb_any_indexed "$kb_path" && echo sim && break
+      done)
+    [ -n "$kb_found" ] || exit 0
+  fi
+
+  command -v graphify >/dev/null 2>&1 || { kb_warn "graphify não está no PATH"; exit 0; }
+
+  kb_limit=${KB_GRAPH_HOOK_TIMEOUT:-60}
+  case "$kb_limit" in *[!0-9]* | 0) kb_limit=60 ;; esac
+
+  kb_backup="$kb_dir/kb-graph-hook.$$.json"
+  kb_late="$kb_dir/kb-graph-hook.$$.timeout"
+  kb_log="$kb_dir/kb-graph-hook.log"
+
+  kb_cleanup() { rm -f "$kb_backup" "$kb_late"; }
+  kb_restore() {
+    if [ -f "$kb_backup" ]; then
+      cmp -s "$kb_backup" "$kb_graph" || cp -p "$kb_backup" "$kb_graph"
+    else
+      rm -f "$kb_graph"
+    fi
+    kb_cleanup
+  }
+
+  if [ -f "$kb_graph" ] && ! cp -p "$kb_graph" "$kb_backup" 2>/dev/null; then
+    kb_cleanup
+    kb_warn "não consegui guardar uma cópia do grafo"
+    exit 0
+  fi
+
+  # PYTHONHASHSEED=0: conteúdo determinístico, igual ao que o post-commit vai gerar.
+  # GRAPHIFY_FORCE=1: aceita grafo com menos nós. Sem isso, apagar código poderia ser
+  # recusado e o grafo ficaria velho.
+  PYTHONHASHSEED=0 GRAPHIFY_FORCE=1 graphify update . >"$kb_log" 2>&1 </dev/null &
+  kb_pid=$!
+  # `sleep &&`: se o vigia for morto antes da hora, ele não segue para o kill.
+  ( sleep "$kb_limit" && : >"$kb_late" && kb_kill_tree "$kb_pid" ) >/dev/null 2>&1 </dev/null &
+  kb_dog=$!
+  trap 'kb_kill_tree "$kb_dog"; kb_kill_tree "$kb_pid"; kb_restore; exit 130' INT TERM HUP
+  { wait "$kb_pid"; kb_rc=$?; kb_kill_tree "$kb_dog"; wait "$kb_dog"; } 2>/dev/null
+  trap - INT TERM HUP
+
+  if [ -e "$kb_late" ]; then
+    kb_restore
+    kb_warn "graphify passou de ${kb_limit}s"
+    exit 0
+  fi
+  if [ "$kb_rc" -ne 0 ]; then
+    kb_restore
+    kb_warn "graphify falhou (código $kb_rc, log em $kb_log)"
+    exit 0
+  fi
+  case "$(tail -c 3 "$kb_graph" 2>/dev/null)" in
+    *'}') ;;
+    *)
+      kb_restore
+      kb_warn "graphify gerou um graph.json incompleto (log em $kb_log)"
+      exit 0
+      ;;
+  esac
+
+  if ! git add -- "$kb_graph" 2>/dev/null; then
+    kb_restore
+    kb_warn "git add do graph.json falhou"
+    exit 0
+  fi
+  kb_cleanup
+
+  # `git commit <arquivo>` commita por um índice temporário (next-index-*.lock) e depois
+  # promove o index.lock, já escrito, a índice de verdade. Sem atualizar os dois, o índice
+  # ficaria com o grafo antigo staged e o próximo commit desfaria este.
+  case "${GIT_INDEX_FILE##*/}" in
+    next-index-*.lock)
+      GIT_INDEX_FILE="${GIT_INDEX_FILE%/*}/index.lock" git add -- "$kb_graph" 2>/dev/null ||
+        echo "[kb graph-hook] depois do commit, rode: git reset -q -- $kb_graph" >&2
+      ;;
+  esac
+  exit 0
+) || {
+  # Só interrupção (Ctrl-C) sai com erro; qualquer outra coisa deixa o commit seguir.
+  _kb_gh_status=$?
+  [ "$_kb_gh_status" -lt 128 ] || exit "$_kb_gh_status"
+}
+# kb-graph-hook-end

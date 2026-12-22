@@ -44,6 +44,9 @@ Comandos:
   project add <path> [--name n] [--group g] [--vault v] [--no-scan] [--subproject <subpath>...]
                               registra (re-add preserva subprojetos/grupos; --vault fixa o vault da casa)
   project list | remove <n> | scan <n> | link-claude <n>|--all
+  project init-hygiene <n>    reescreve .graphifyignore/.gitignore/.gitattributes do grafo e instala os hooks
+  project graph-hook <n>      instala só os hooks git do grafo (o pre-commit põe o graph.json no
+                              mesmo commit do código), sem tocar nos arquivos de hygiene
   project move <n> --to-vault <v> [--from-vault v] [--dry-run] [--no-link]
                               migra a casa 10-projects/<n>/ entre vaults (id, visibility, config,
                               contratos congelados, CLAUDE.md, índices); planos ficam onde estão
